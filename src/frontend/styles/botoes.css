@@ -6,11 +6,11 @@
   min-height: 42px;
   padding: 7px 14px;
   border: 1px solid var(--contorno);
-  border-radius: 8px;
+  border-radius: 9px;
   background: var(--superficie);
   color: var(--titulo);
   font-size: 0.875rem;
-  font-weight: 650;
+  font-weight: 600;
   line-height: 1.3;
   text-align: center;
 }
@@ -28,6 +28,13 @@
   color: #fff;
   border-color: var(--destaque);
   background: var(--destaque);
+  box-shadow:
+    inset 0 1px #ffffff20,
+    0 3px 6px #12285112;
+}
+
+.cabecalho .botao.principal {
+  padding-inline: 17px;
 }
 
 .botao.principal:hover,
@@ -68,6 +75,10 @@
 
 .botao.so-icone.perigo {
   color: var(--erro);
+}
+
+.botao.so-icone.perigo:is(:hover, :focus-visible) {
+  color: var(--erro-realcado);
 }
 
 .botao.so-icone.perigo:hover {
@@ -127,4 +138,22 @@
   border: 1px solid var(--linha);
   border-radius: 9px;
   font-size: 0.875rem;
+}
+
+/* A faixa informativa pesa menos que um alerta. */
+.faixa-de-aviso[role='status'] {
+  padding: 7px 13px;
+  background: var(--comum-fundo);
+  color: var(--comum-texto);
+  border-color: transparent;
+  font-size: 0.8125rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  nav button,
+  .botao,
+  .ver-pendencia {
+    transition: 0.14s;
+    transition-property: background-color, border-color, box-shadow;
+  }
 }

@@ -5,10 +5,11 @@
   background: var(--superficie);
   border: 1px solid var(--linha);
   border-radius: var(--arredondamento);
+  box-shadow: var(--elevacao);
 }
 
 .quadro-topo {
-  padding: 15px 17px;
+  padding: 17px 20px;
 }
 
 .quadro-nota {
@@ -27,108 +28,235 @@
 /* Saldos */
 .indicadores {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr) auto) minmax(0, 1fr);
-  gap: 8px;
-}
-
-.sinal-da-conta {
-  align-self: center;
-  width: 18px;
-  color: var(--texto-suave);
-  font-size: 1.625rem;
-  font-weight: 500;
-  line-height: 1;
-  text-align: center;
-}
-
-.sinal-da-conta .icone {
-  display: block;
-  width: 18px;
-  height: 18px;
-  stroke-width: 2;
+  grid-template-columns: minmax(0, 1.3fr) repeat(2, minmax(0, 1fr));
+  gap: 16px;
 }
 
 .indicador {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 10px;
   min-width: 0;
-  padding: 15px 17px 14px;
+  padding: 20px clamp(15px, 1.9cqw, 28px);
   background: var(--superficie);
   border: 1px solid var(--linha);
   border-radius: var(--arredondamento);
+  box-shadow: var(--elevacao);
 }
 
 .indicador h2 {
-  font-size: 0.875rem;
-  font-weight: 600;
-  letter-spacing: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
   color: var(--texto-suave);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 570;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.indicador h2 .icone {
+  color: var(--link);
 }
 
 .indicador-valor {
-  margin-top: 5px;
-  font-size: 1.625rem;
-  line-height: 1.15;
-  font-weight: 650;
-  letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums;
+  max-width: 100%;
+  font-family: 'Instrument Sans', 'Segoe UI', sans-serif;
+  font-size: clamp(1.4375rem, 2.6cqw, 2.4375rem);
+  line-height: 1.16;
+  font-weight: 660;
+  letter-spacing: -0.035em;
   overflow-wrap: anywhere;
 }
 
 .indicador-apoio {
-  margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 6px;
   color: var(--texto-suave);
   font-size: 0.8125rem;
 }
 
-.indicador.destaque {
-  color: #f3f6fd;
-  background: var(--marca);
-  border-color: var(--marca);
+.indicador-apoio strong {
+  color: var(--texto);
+  font-weight: 650;
+  white-space: nowrap;
 }
 
-.indicador.destaque :is(h2, .indicador-apoio) {
-  color: #c8d7f3;
+.indicador.destaque {
+  color: #fff;
+  background: #1d2b4f;
+  border-color: light-dark(#1d2b4f, #43567e);
+}
+
+.destaque .indicador-valor {
+  font-size: clamp(1.75rem, 3.3cqw, 3.0625rem);
+}
+
+.indicador.destaque h2,
+.indicador.destaque .icone {
+  color: #e4eeff;
 }
 
 .indicador.destaque .erro {
-  color: #ffd0bc;
+  color: light-dark(#ffd2c5, #ff938a);
+}
+
+.atalho-contas {
+  --foco: #fff;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid #c6defd77;
+  background: none;
+  color: inherit;
+  font-size: 0.8125rem;
+  font-weight: 560;
+}
+
+.atalho-contas:hover {
+  border-color: #fff;
+}
+
+.atalho-contas .icone {
+  width: 15px;
+}
+
+/* Previsão e pendências, lado a lado */
+.visao-financeira {
+  display: grid;
+  grid-template-columns: minmax(0, 1.82fr) minmax(315px, 1fr);
+  align-items: start;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.visao-financeira .quadro {
+  margin-top: 0;
 }
 
 /* Pendências */
+.pendencias-do-dia {
+  overflow: hidden;
+}
+
+.quantidade-de-pendencias {
+  min-width: 25px;
+  padding: 3px 7px;
+  border-radius: 8px;
+  background: var(--fundo-suave);
+  color: var(--texto-de-nota);
+  font-size: 0.75rem;
+  font-weight: 650;
+  text-align: center;
+}
+
 .atencao-lista {
   margin: 0;
-  padding: 0;
+  padding: 0 18px;
   list-style: none;
 }
 
 .atencao-lista li {
-  display: flex;
+  position: relative;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
   align-items: center;
-  gap: 8px 16px;
-  min-height: 52px;
-  padding: 7px 17px;
+  gap: 11px;
+  min-height: 60px;
+  padding: 13px 0;
   border-top: 1px solid var(--linha);
 }
 
+.sinal-da-pendencia {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: var(--comum-fundo);
+  color: var(--comum-texto);
+}
+
+.vencida .sinal-da-pendencia {
+  background: light-dark(var(--preparo-fundo), #263650);
+  color: light-dark(var(--preparo-texto), #b2c8fc);
+}
+
+.atencao-lista .risco {
+  margin: 0 -6px 10px;
+  padding: 12px 9px;
+  border: 1px solid light-dark(var(--alerta-contorno), #354968);
+  border-radius: 12px;
+  background: light-dark(var(--alerta-fundo), #202e48);
+  color: light-dark(var(--erro), var(--texto));
+}
+
+.risco .sinal-da-pendencia {
+  background: var(--superficie);
+  color: var(--erro);
+}
+
 .atencao-texto {
-  flex: 1;
-  min-width: 0;
-  font-weight: 600;
+  display: block;
+  font-size: 0.84375rem;
+  font-weight: 550;
+  line-height: 1.38;
 }
 
 .atencao-valor {
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+  display: block;
+  font-size: 1rem;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
 }
 
-.atencao-lista .botao {
-  min-width: 124px;
+.risco .atencao-valor {
+  color: var(--erro);
+}
+
+.ver-pendencia {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--fundo-suave);
+  color: var(--link);
+}
+
+/* A linha inteira aciona o botão. */
+.ver-pendencia::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.atencao-lista li:has(button:hover) {
+  color: var(--link);
+  background: var(--fundo-da-linha);
+}
+
+.atencao-lista li:has(button:focus-visible) {
+  outline: 2px solid var(--foco);
+}
+
+.ver-pendencia:focus-visible {
+  outline: 0;
 }
 
 /* Prazos e movimento do mês */
 .area-do-caixa {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  gap: 16px;
   margin-top: 16px;
 }
 
@@ -136,6 +264,11 @@
   display: flex;
   flex-direction: column;
   margin-top: 0;
+}
+
+.area-do-caixa .quadro-titulo {
+  padding-block: 17px 13px;
+  border-bottom: 0;
 }
 
 /* O saldo do mês fica no pé, mesmo quando o quadro ao lado é mais alto. */
@@ -163,6 +296,11 @@
   border-top: 0;
 }
 
+/* No tema escuro, o vermelho fica só para o saldo negativo. */
+.linhas-de-valor div:not(.linha-de-total) .erro {
+  color: light-dark(var(--erro), #bdcbe1);
+}
+
 .linhas-de-valor dd {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -176,18 +314,24 @@
 
 /* Previsão. As alturas são fixas e combinam com as medidas de painel.js. */
 .quadro-da-previsao {
+  container-type: inline-size;
   overflow: hidden;
+}
+
+.quadro-da-previsao .quadro-topo {
+  gap: 7px;
 }
 
 .grafico-legenda {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 16px;
-  margin: 0;
+  width: 100%;
+  margin: 6px 0 0;
   padding: 0;
   list-style: none;
   color: var(--texto-suave);
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
 }
 
 .grafico-legenda li {
@@ -208,10 +352,6 @@
   width: 16px;
   height: 2px;
   border-radius: 0;
-}
-
-.grafico,
-.grafico-legenda {
 }
 
 .do-saldo {
@@ -267,6 +407,7 @@
 
 .grafico-grade {
   stroke: var(--grafico-grade);
+  stroke-dasharray: 4 4;
 }
 
 .grafico-zero {
@@ -274,12 +415,16 @@
 }
 
 .grafico-preenchimento {
-  fill: var(--grafico-area);
+  fill: url(#area-do-saldo);
+}
+
+#area-do-saldo stop {
+  stop-color: var(--grafico-saldo);
 }
 
 .grafico-linha {
   stroke: var(--grafico-saldo);
-  stroke-width: 2;
+  stroke-width: 2.5;
   stroke-linejoin: round;
 }
 
@@ -355,9 +500,9 @@
   gap: 2px 16px;
   padding: 9px 11px;
   border: 1px solid var(--linha);
-  border-radius: 9px;
+  border-radius: 12px;
   background: var(--superficie);
-  box-shadow: 0 6px 18px var(--sombra-leve);
+  box-shadow: 0 7px 20px var(--sombra-leve);
   color: var(--texto);
   font-size: 0.8125rem;
   white-space: nowrap;
@@ -448,8 +593,8 @@
 
 .previsao summary {
   padding: 12px 17px;
-  font-weight: 650;
-  font-size: 0.875rem;
+  font-weight: 610;
+  font-size: 0.8125rem;
   color: var(--link);
 }
 

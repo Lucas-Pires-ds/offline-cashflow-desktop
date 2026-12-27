@@ -53,7 +53,8 @@ test('os dois quadros do painel ficam alinhados', async () => {
     }),
   );
   for (const medida of ['y', 'width', 'height', 'titulo', 'divisoria']) {
-    assert.equal(quadros[0][medida], quadros[1][medida], medida);
+    // A largura da janela pode deixar frações de pixel.
+    assert.ok(Math.abs(quadros[0][medida] - quadros[1][medida]) < 0.5, medida);
   }
   await capturar(pagina, 'painel-notebook');
 });

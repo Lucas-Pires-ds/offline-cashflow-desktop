@@ -7,33 +7,42 @@ const diaEMes = data => formatarData(data).slice(0, 5);
 
 // ---------- Saldos ----------
 
-function indicador(titulo, centavos, apoio, estilo = '') {
+function indicador(titulo, icone, centavos, apoio, estilo = '') {
   return (
-    `<div class="indicador ${estilo}"><h2>${titulo}</h2>` +
-    `<p class="indicador-valor">${valorColorido(centavos)}</p>` +
-    `<p class="indicador-apoio">${apoio}</p></div>`
+    `<div class="indicador ${estilo}"><h2>${desenharIcone(icone)}${titulo}</h2>` +
+    `<p class="indicador-valor">${valorColorido(centavos)}</p>${apoio}</div>`
   );
 }
 
-const sinalDaConta = sinal => `<span class="sinal-da-conta" aria-hidden="true">${sinal}</span>`;
+const apoioDoIndicador = (rotulo, valor, dica = '') =>
+  `<p class="indicador-apoio"${dica && ` title="${dica}"`}>${rotulo} <strong>${valor}</strong></p>`;
 
 // Caixa e bancos, menos a reserva dos sócios, é o disponível da empresa.
 function quadroDeSaldos(resultado, previsao) {
   const reservado = resultado.saldo - resultado.disponivel;
   const menor = menorSaldoPrevisto(resultado, previsao);
-  const contas = textoDaContagem(resultado.contas.length, 'conta', 'contas');
+  const quando = menor.data === hoje ? 'hoje' : `em ${diaEMes(menor.data)}`;
+  const verContas =
+    '<button class="atalho-contas" type="button" data-acao="ir-para" data-chave="contas"' +
+    ` title="Caixa e bancos menos a reserva dos sócios">Ver contas ${desenharIcone('seta')}</button>`;
   return (
     '<section class="indicadores" aria-label="Saldos de hoje">' +
-    indicador('Caixa e bancos', resultado.saldo, `Soma de ${contas}`) +
-    sinalDaConta('−') +
-    indicador('Reserva dos sócios', reservado, 'Lucro já recebido, ainda a retirar') +
-    sinalDaConta('=') +
-    indicador('Disponível da empresa', resultado.disponivel, 'O que dá para usar hoje', 'destaque') +
-    sinalDaConta(desenharIcone('seta')) +
+    indicador('Disponível da empresa', 'retiradas', resultado.disponivel, verContas, 'destaque') +
+    indicador(
+      'Caixa e bancos',
+      'contas',
+      resultado.saldo,
+      apoioDoIndicador(
+        'Reserva dos sócios',
+        formatarDinheiro(reservado),
+        'Lucro já recebido, ainda a retirar',
+      ),
+    ) +
     indicador(
       `Previsto em ${DIAS_DA_PREVISAO} dias`,
+      'painel',
       saldoNoFimDaPrevisao(resultado, previsao),
-      `Menor saldo: ${formatarDinheiro(menor.saldo)}`,
+      apoioDoIndicador(`Mínimo ${quando}`, valorColorido(menor.saldo)),
     ) +
     '</section>'
   );
@@ -41,19 +50,38 @@ function quadroDeSaldos(resultado, previsao) {
 
 // ---------- Precisa de atenção ----------
 
-function pendenciaDoDia(texto, { valor = null, botao = '' } = {}) {
+function pendenciaDoDia(texto, { icone, estilo = '', valor = null, botao = '' }) {
   const quanto = valor === null ? '' : `<strong class="atencao-valor">${formatarDinheiro(valor)}</strong>`;
-  return `<li><span class="atencao-texto">${texto}</span>${quanto}${botao}</li>`;
+  return (
+    `<li class="${estilo}"><span class="sinal-da-pendencia">${desenharIcone(icone)}</span>` +
+    `<div><span class="atencao-texto">${texto}</span>${quanto}</div>${botao}</li>`
+  );
 }
 
-const botaoDaPendencia = (rotulo, acao, chave = '') => criarBotao(rotulo, acao, { chave, estilo: 'pequeno' });
+const botaoDaPendencia = (rotulo, acao, chave = '') =>
+  `<button class="ver-pendencia" type="button" data-acao="${acao}" data-chave="${chave}"` +
+  ` aria-label="${rotulo}" title="${rotulo}">${desenharIcone('seta')}</button>`;
 
 function pendenciasDoDia(resultado, previsao) {
   const pendencias = [];
+  const menor = menorSaldoPrevisto(resultado, previsao);
+  if (menor.saldo < 0) {
+    const quando = menor.data === hoje ? 'hoje' : `em ${diaEMes(menor.data)}`;
+    pendencias.push(
+      pendenciaDoDia(`O saldo da empresa fica negativo ${quando}`, {
+        icone: 'painel',
+        estilo: 'risco',
+        valor: menor.saldo,
+      }),
+    );
+  }
+
   const atrasadas = resultado.emAberto.filter(linha => vencimentoAtual(linha.parcela) < hoje);
   if (atrasadas.length) {
     pendencias.push(
       pendenciaDoDia(textoDaContagem(atrasadas.length, 'parcela em atraso', 'parcelas em atraso'), {
+        icone: 'aReceber',
+        estilo: 'vencida',
         valor: resultado.vencido,
         botao: botaoDaPendencia('Ver parcelas', 'ver-recebimentos', 'em-atraso'),
       }),
@@ -64,16 +92,12 @@ function pendenciasDoDia(resultado, previsao) {
   if (vencidas.length) {
     pendencias.push(
       pendenciaDoDia(textoDaContagem(vencidas.length, 'despesa vencida', 'despesas vencidas'), {
+        icone: 'contasAPagar',
+        estilo: 'vencida',
         valor: somar(vencidas, faltaPagar),
         botao: botaoDaPendencia('Ver despesas', 'ver-despesas-em-atraso'),
       }),
     );
-  }
-
-  const menor = menorSaldoPrevisto(resultado, previsao);
-  if (menor.saldo < 0) {
-    const quando = menor.data === hoje ? 'hoje' : `em ${diaEMes(menor.data)}`;
-    pendencias.push(pendenciaDoDia(`O saldo da empresa fica negativo ${quando}`, { valor: menor.saldo }));
   }
 
   const incompletos = estado.servicos.filter(precisaCompletar).length;
@@ -81,6 +105,7 @@ function pendenciasDoDia(resultado, previsao) {
     const texto = textoDaContagem(incompletos, 'serviço com dados faltando', 'serviços com dados faltando');
     pendencias.push(
       pendenciaDoDia(`${texto}, fora do caixa`, {
+        icone: 'servicos',
         botao: botaoDaPendencia('Ver serviços', 'ver-servicos-com-pendencias'),
       }),
     );
@@ -90,6 +115,7 @@ function pendenciasDoDia(resultado, previsao) {
   if (semParcelas) {
     pendencias.push(
       pendenciaDoDia(textoDaContagem(semParcelas, 'serviço sem parcelas', 'serviços sem parcelas'), {
+        icone: 'servicos',
         botao: botaoDaPendencia('Ver serviços', 'ver-servicos-com-pendencias'),
       }),
     );
@@ -105,7 +131,10 @@ function pendenciasDoDia(resultado, previsao) {
       'orçamentos fechados ainda sem serviço',
     );
     pendencias.push(
-      pendenciaDoDia(texto, { botao: botaoDaPendencia('Ver orçamentos', 'ver-orcamentos-fechados') }),
+      pendenciaDoDia(texto, {
+        icone: 'orcamentos',
+        botao: botaoDaPendencia('Ver orçamentos', 'ver-orcamentos-fechados'),
+      }),
     );
   }
   return pendencias;
@@ -116,9 +145,12 @@ function quadroDeAtencao(resultado, previsao) {
   const lista = pendencias.length
     ? `<ul class="atencao-lista">${pendencias.join('')}</ul>`
     : '<p class="vazio">Nada pendente.</p>';
+  const quantidade = pendencias.length
+    ? `<span class="quantidade-de-pendencias">${pendencias.length}</span>`
+    : '';
   return (
-    '<section class="quadro" aria-labelledby="atencao-titulo">' +
-    '<div class="quadro-topo"><h2 id="atencao-titulo">Precisa de atenção</h2></div>' +
+    '<section class="quadro pendencias-do-dia" aria-labelledby="atencao-titulo">' +
+    `<div class="quadro-topo"><h2 id="atencao-titulo">Precisa de atenção</h2>${quantidade}</div>` +
     `${lista}</section>`
   );
 }
@@ -233,6 +265,8 @@ function desenhoDoSaldo(inicio, pontos, marcas, { x, y }) {
   // O desenho entra duas vezes, recortado no zero, para a parte negativa ter outra cor.
   return (
     `<svg viewBox="0 0 100 ${ALTURA_DO_SALDO}" preserveAspectRatio="none">` +
+    '<linearGradient id="area-do-saldo" x2="0" y2="1"><stop stop-opacity=".25"/>' +
+    '<stop offset="1" stop-opacity=".015"/></linearGradient>' +
     `<clipPath id="acima-do-zero"><rect x="-1" y="-4" width="102" height="${zero + 4}"/></clipPath>` +
     `<clipPath id="abaixo-do-zero"><rect x="-1" y="${zero}" width="102" height="${ALTURA_DO_SALDO - zero + 4}"/></clipPath>` +
     `${grade}<g clip-path="url(#acima-do-zero)">${saldo}</g>` +
@@ -380,8 +414,9 @@ function paginaDoPainel() {
   const previsao = preverSaldo(resultado);
   return (
     quadroDeSaldos(resultado, previsao) +
-    quadroDeAtencao(resultado, previsao) +
-    `<div class="area-do-caixa">${quadroDePrazos(resultado)}${quadroDoMovimento()}</div>` +
-    quadroDaPrevisao(resultado.disponivel, previsao)
+    '<div class="visao-financeira">' +
+    quadroDaPrevisao(resultado.disponivel, previsao) +
+    `${quadroDeAtencao(resultado, previsao)}</div>` +
+    `<div class="area-do-caixa">${quadroDePrazos(resultado)}${quadroDoMovimento()}</div>`
   );
 }

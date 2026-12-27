@@ -42,7 +42,7 @@ function cabecalho() {
   const formatoDaData = { day: 'numeric', month: 'long', year: 'numeric' };
   const dataDeHoje = new Intl.DateTimeFormat('pt-BR', formatoDaData).format(new Date());
   const subtitulo = noPainel
-    ? `<p class="data-de-hoje"><time datetime="${hoje}">${dataDeHoje}</time></p>`
+    ? `<p class="data-de-hoje">${desenharIcone('calendario')}<time datetime="${hoje}">${dataDeHoje}</time></p>`
     : `<p class="texto-de-apoio">${descricao}</p>`;
 
   const botaoPrincipal = botao

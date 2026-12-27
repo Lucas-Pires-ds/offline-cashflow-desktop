@@ -1,37 +1,57 @@
 /* Precisa ser o último arquivo, para valer sobre os outros. */
 
-@container (max-width: 900px) {
+@container (max-width: 970px) {
   .indicadores {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
+    gap: 10px;
   }
 
-  .sinal-da-conta {
-    display: none;
+  .visao-financeira,
+  .area-do-caixa {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .atencao-lista {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 22px;
+  }
+
+  .atencao-lista .risco {
+    grid-column: 1 / -1;
   }
 }
 
-@container (max-width: 680px) {
-  .area-do-caixa {
+@container (max-width: 760px) {
+  .indicadores {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .indicador.destaque {
+    grid-column: 1 / -1;
+  }
+
+  .atencao-lista {
+    display: block;
+  }
+}
+
+@container (max-width: 555px) {
+  .indicadores {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .indicador {
+    gap: 5px;
   }
 
   .grafico-rotulo {
     display: none;
   }
-}
 
-@container (max-width: 440px) {
-  .indicadores {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .atencao-lista li {
-    flex-wrap: wrap;
-  }
-
-  .atencao-texto {
-    flex-basis: 100%;
+  .grafico .grafico-detalhe {
+    gap: 2px 5px;
+    padding: 6px;
+    font-size: 0.6875rem;
   }
 }
 
@@ -49,8 +69,7 @@
     height: auto;
     overflow: visible;
     padding: 8px 12px;
-    border: 0;
-    border-bottom: 1px solid var(--linha);
+    background: #1d2b4f; /* a mesma cor do fundo do logo */
   }
 
   .marca {
@@ -124,7 +143,6 @@
     padding: 12px;
   }
 
-  .atencao-lista li,
   .linhas-de-valor div {
     padding-inline: 12px;
   }

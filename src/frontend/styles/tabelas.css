@@ -110,7 +110,6 @@ table {
   border-collapse: collapse;
   white-space: nowrap;
   text-align: left;
-  font-family: 'DM Sans', 'Segoe UI', sans-serif;
 }
 
 table :is(.botao, .etiqueta) {
@@ -125,8 +124,9 @@ table :is(.botao, .etiqueta) {
 thead th {
   background: var(--coluna-fundo);
   color: var(--coluna-texto);
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   font-weight: 650;
+  letter-spacing: 0.006em;
 }
 
 /* A seta fica fora do texto, para não alargar a coluna. */
@@ -323,6 +323,21 @@ tbody tr:hover td[data-titulo='Ações'] {
   gap: 6px;
 }
 
+/* O contorno só aparece ao passar o mouse, para a tabela ficar mais leve. */
+.acoes-da-linha .botao.so-icone:not(:hover) {
+  border-color: transparent;
+  background: transparent;
+}
+
+.acoes-da-linha .botao.so-icone:not(:disabled):hover {
+  border-color: var(--linha);
+  background: var(--fundo-suave);
+}
+
+.acoes-da-linha .botao.so-icone.perigo:not(:disabled):hover {
+  background: var(--alerta-fundo);
+}
+
 .acoes-da-linha .botao:not(.so-icone) {
   min-width: 112px;
 }
@@ -450,6 +465,10 @@ td[data-titulo='Serviço'] {
   white-space: normal;
   color: var(--atencao);
   font-size: 0.8125rem;
+}
+
+tbody tr:is(:hover, :focus-within, [aria-selected='true']) :is(.erro, .pendencias, .etiqueta.atencao) {
+  color: var(--erro-realcado);
 }
 
 .pendencias[data-dica] {

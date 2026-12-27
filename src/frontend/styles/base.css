@@ -1,7 +1,8 @@
 /* light-dark(claro, escuro). Segue o Windows; data-tema força um dos dois. */
 :root {
   color-scheme: light dark;
-  font-family: 'Instrument Sans', 'Segoe UI', system-ui, sans-serif;
+  font-family: 'DM Sans', 'Segoe UI', sans-serif;
+  font-variant-numeric: tabular-nums;
 
   --texto: light-dark(#1a2238, #e4e9f5);
   --texto-suave: light-dark(#566079, #a3aec7);
@@ -11,9 +12,9 @@
 
   /* `destaque` é fundo de botão, sempre com texto branco; `link` é texto e ícone. */
   --marca: light-dark(#1d2b4f, #2a3a66);
-  --destaque: light-dark(#2f4b9c, #4162bd);
-  --destaque-ativo: light-dark(#243b7d, #4a6bc6);
-  --link: light-dark(#2f4b9c, #9cb4f5);
+  --destaque: light-dark(#3055b5, #4061bc);
+  --destaque-ativo: light-dark(#234398, #344e9c);
+  --link: light-dark(#284fa9, #afc5ff);
   --foco: light-dark(#4a6bc9, #8ba6f0);
   --selecao: light-dark(#ccdafa, #3c5190);
 
@@ -25,27 +26,31 @@
   --fundo-pressionado: light-dark(#dfe6f4, #303d5e);
   --fundo-indisponivel: light-dark(#f6f7fb, #1a2234);
 
-  --linha: light-dark(#dbe0ec, #2b3550);
+  --linha: light-dark(#e1e6ef, #303c55);
   --contorno: light-dark(#c2cadc, #45526f);
   --contorno-forte: light-dark(#8d9cc4, #6a7ba6);
   --contorno-indisponivel: light-dark(#e5e9f2, #2b3550);
 
-  --menu-fundo: light-dark(#eff1f8, #131a2a);
-  --menu-texto: light-dark(#384868, #b9c4dd);
-  --menu-ao-passar: light-dark(#e5eaf5, #202a42);
-  --menu-atual: light-dark(#dee6f7, #28365a);
-  --menu-atual-contorno: light-dark(#ccd6ea, #3b4c7a);
+  /* O menu é escuro nos dois temas. */
+  --menu-fundo: #142342;
+  --menu-texto: #d8e2f5;
+  --menu-ao-passar: #22375c;
+  --menu-atual: #2a4474;
+  --menu-atual-contorno: #365384;
+  --menu-icone: #aec6ea;
+  --menu-apoio: #b8cee9;
 
-  --coluna-fundo: light-dark(#eff2f9, #1d2740);
+  --coluna-fundo: light-dark(#f5f7fb, #1e2940);
   --coluna-texto: light-dark(#455579, #aebad6);
 
-  /* `erro` é texto; `erro-fundo` é fundo de botão. */
-  --erro: light-dark(#993f2f, #f2a391);
-  --erro-fundo: light-dark(#993f2f, #a84a38);
-  --erro-ativo: light-dark(#803323, #bd5642);
-  --atencao: light-dark(#863e2e, #f3ab98);
-  --alerta-fundo: light-dark(#faebe4, #43261f);
-  --alerta-contorno: light-dark(#e4b5a9, #7c4537);
+  /* `erro` é texto; `erro-realcado`, texto sobre linha ou botão realçado; `erro-fundo`, fundo de botão. */
+  --erro: light-dark(#993f2f, #f47067);
+  --erro-realcado: light-dark(#993f2f, #ff938a);
+  --erro-fundo: light-dark(#993f2f, #ab3833);
+  --erro-ativo: light-dark(#803323, #b8423b);
+  --atencao: light-dark(#863e2e, #f47067);
+  --alerta-fundo: light-dark(#faebe4, #332934);
+  --alerta-contorno: light-dark(#e4b5a9, #784749);
 
   --comum-texto: light-dark(#2f4a86, #b4c8f7);
   --comum-fundo: light-dark(#e8edf9, #26345a);
@@ -62,11 +67,10 @@
   --encerrada-texto: light-dark(#5a647c, #a3aec7);
   --encerrada-contorno: light-dark(#c8cfdf, #4a5674);
 
-  --grafico-saldo: light-dark(#3f63c2, #86a3f0);
-  --grafico-area: light-dark(#3f63c221, #86a3f026);
-  --grafico-negativo: light-dark(#993f2f24, #f2a3912b);
-  --grafico-entrada: light-dark(#3a9a68, #4fb880);
-  --grafico-saida: light-dark(#c9694c, #e08a6d);
+  --grafico-saldo: light-dark(#335fca, #91b5ff);
+  --grafico-negativo: light-dark(#993f2f24, #f470672b);
+  --grafico-entrada: light-dark(#188b79, #57cbb5);
+  --grafico-saida: light-dark(#cb663f, #b1bce0);
   --grafico-grade: light-dark(#e8ecf5, #2a3450);
   --grafico-zero: light-dark(#a3afca, #5d6a8a);
   --grafico-mira: light-dark(#8f9cba, #6f7d9e);
@@ -74,10 +78,11 @@
   --sombra-leve: light-dark(#16203a26, #00000066);
   --sombra: light-dark(#16203a38, #00000080);
   --sombra-forte: light-dark(#16203a55, #000000a6);
+  --elevacao: 0 2px 4px #0f1c4104, 0 5px 18px #0f1c4105;
   --veu: light-dark(#141d36aa, #05080fbf);
   --veu-leve: light-dark(#141d3644, #05080f80);
 
-  --arredondamento: 14px;
+  --arredondamento: 16px;
 }
 
 :root[data-tema='claro'] {
@@ -138,11 +143,16 @@ figure {
   margin: 0;
 }
 
+h1,
+h2 {
+  font-family: 'Instrument Sans', 'Segoe UI', sans-serif;
+}
+
 h1 {
-  font-size: 2.25rem;
+  font-size: clamp(1.75rem, 2.35vw, 2.25rem);
   line-height: 1.12;
   font-weight: 650;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.04em;
   text-wrap: balance;
 }
 
@@ -154,7 +164,7 @@ h2 {
   font-size: 1.125rem;
   line-height: 1.3;
   font-weight: 650;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
 small {
@@ -167,7 +177,7 @@ small {
 .texto-de-apoio {
   margin-top: 4px;
   color: var(--texto-suave);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
 }
 
 .so-para-leitor-de-tela {

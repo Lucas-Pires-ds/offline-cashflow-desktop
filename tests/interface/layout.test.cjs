@@ -40,6 +40,18 @@ test('o painel cabe em todas as larguras', async () => {
   }
 });
 
+test('as tabelas do painel aparecem inteiras, sem rolar para o lado', async () => {
+  const tamanho = pagina.viewportSize();
+  for (const largura of [1366, 1280, 1240, 1200, 1100, 1000, 820]) {
+    await pagina.setViewportSize({ width: largura, height: 900 });
+    const cortadas = await pagina
+      .locator('.area-do-caixa .tabela-rolagem')
+      .evaluateAll(tabelas => tabelas.filter(tabela => tabela.scrollWidth > tabela.clientWidth).length);
+    assert.equal(cortadas, 0, `largura de ${largura}px`);
+  }
+  await pagina.setViewportSize(tamanho);
+});
+
 test('o menu cabe sem rolar nas alturas comuns de notebook', async () => {
   const tamanho = pagina.viewportSize();
   for (const altura of [697, 720, 768, 800, 801, 900]) {
