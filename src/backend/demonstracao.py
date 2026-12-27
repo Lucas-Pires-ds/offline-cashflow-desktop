@@ -14,6 +14,7 @@ BANCO, DIGITAL, CAIXA = 'A-0001', 'A-0002', 'A-0003'
 SOCIOS = ['Marina', 'Rafael']
 # Sem contar o mês atual.
 MESES_DE_HISTORIA = 23
+DIAS_DA_PREVISAO = 30
 
 # Os telefones usam o DDD 00, que não existe.
 CLIENTES = [
@@ -71,6 +72,11 @@ TRABALHOS = [
         (3600, 1900, 240, 150),
     ),
 ]
+# Só em RECENTES, que os numera depois dos de cima.
+TRABALHOS_GRANDES = [
+    ([('Mobiliário completo da loja', 'Fabricação', None, None, 36000)], (13000, 5800, 720, 640)),
+    ([('Móveis do auditório', 'Fabricação', None, None, 16000)], (5800, 2600, 320, 240)),
+]
 CONDICOES = ['À vista', '2x', 'Sinal + 50%', '3x', '2x']
 
 # MOVIMENTO_DO_MES é um percentual, aplicado à quantidade de serviços e aos preços.
@@ -83,6 +89,8 @@ TUDO = -1
 RECENTES = [
     # cliente, dias, situação, trabalho, parcelas
     (7, -17, 'Concluído', 5, [(-17, TUDO, None), (13, 0, None)]),
+    (19, -18, 'Concluído', 9, [(-18, TUDO, None), (12, 0, None)]),  # paga 3 dias depois da compra da serra
+    (20, -10, 'Concluído', 10, [(-10, TUDO, None), (20, 0, None)]),
     (5, -12, 'Concluído', 6, [(-12, 0, None), (18, 0, None)]),  # primeira parcela em atraso
     (2, -9, 'Concluído', 4, [(-9, TUDO, None), (-2, 1200, None), (28, 0, None)]),  # parcial em atraso
     (11, -6, 'Concluído', 7, [(-6, TUDO, None)]),
@@ -119,10 +127,11 @@ ORCAMENTOS = [
 
 # descrição, categoria, fornecedor, dia do vencimento, valor
 DESPESAS_DO_MES = [
-    ('Salários', 'Equipe', '', 5, 15500),
+    ('Salários', 'Equipe', '', 5, 9300),
     ('Aluguel do galpão', 'Aluguel', 'Imobiliária Central', 8, 4800),
     ('Conta de energia', 'Energia', 'Distribuidora Modelo', 12, 1150),
     ('Combustível', 'Veículo', 'Posto Avenida', 20, 1900),
+    ('Adiantamento de salários', 'Equipe', '', 20, 6200),
 ]
 
 # descrição, categoria, fornecedor, dias, valor, total já pago
@@ -130,11 +139,15 @@ DESPESAS_RECENTES = [
     ('Conta de água', 'Água', 'Companhia Modelo', -3, 190, 0),
     ('Material de limpeza', 'Outros', 'Mercado do Bairro', 0, 120, 120),
     ('Contador', 'Serviços', 'Escritório Exemplo', 4, 450, 0),
+    ('Serra esquadrejadeira', 'Equipamento', 'Casa das Ferramentas', 9, 16000, 0),
     ('Manutenção do veículo', 'Veículo', 'Oficina Avenida', 12, 900, 400),
     ('Assinatura de software', 'Outros', '', 19, 150, 0),
     ('Seguro do veículo', 'Veículo', 'Seguradora Modelo', 24, 780, 0),
     ('Compra de ferramentas', 'Equipamento', 'Casa das Ferramentas', 40, 1300, 0),
 ]
+
+# Em reais. A serra vence antes de um cliente pagar, e a previsão fica negativa nesse intervalo.
+MENOR_SALDO_PREVISTO = -2400
 
 
 def em_centavos(reais):
@@ -376,7 +389,7 @@ class Demonstracao:
     def criar_periodo_atual(self):
         self.criar_servicos_do_mes(0, self.dia(-1))
         for cliente, distancia, situacao, trabalho, prazos in RECENTES:
-            itens, custos = TRABALHOS[trabalho]
+            itens, custos = [*TRABALHOS, *TRABALHOS_GRANDES][trabalho]
             orcamento = self.incluir_orcamento(
                 cliente, self.dia(min(distancia - 14, -2)), 'Fechado', itens, custos, 35
             )
@@ -415,6 +428,41 @@ class Demonstracao:
         self.incluir_retirada('Marina', self.dia(0), 600)
         self.movimentar('', BANCO, self.dia(0), 5000, 'Aporte dos sócios')
         self.movimentar(BANCO, CAIXA, self.dia(-8), 300, 'Saque para o troco')
+
+    def calibrar_saldo(self):
+        """Ajusta o saldo inicial para o alerta de saldo negativo aparecer em qualquer data."""
+        diferenca = em_centavos(MENOR_SALDO_PREVISTO) - self.prever_menor_saldo()
+        self.dados['contas'][0]['saldoInicial'] += diferenca // 10000 * 10000
+
+    def prever_menor_saldo(self):
+        """Mesma previsão de preverSaldo, em domain/fluxo-de-caixa.js. Um teste compara as duas."""
+        hoje = self.hoje.isoformat()
+        reserva = sum(self.dados['saldoInicialSocios']) - sum(r['valor'] for r in self.dados['retiradas'])
+        movimentos = []  # (data, valor), só da parte da empresa
+        for servico in self.dados['servicos']:
+            if servico['cadastroPendente'] or servico['situacao'] == 'Cancelado':
+                continue
+            custo = sum(servico['custos'])
+            lucro_dos_socios = max(0, servico['valor'] - custo) * (100 - servico['percentualEmpresa']) / 100
+            parte_dos_socios = lucro_dos_socios / servico['valor']
+            for parcela in servico['parcelas']:
+                recebido = sum(recebimento['valor'] for recebimento in parcela['recebimentos'])
+                reserva += recebido * parte_dos_socios
+                vencimento = parcela.get('vencimentoRevisado') or parcela['vencimento']
+                movimentos.append((vencimento, (parcela['valor'] - recebido) * (1 - parte_dos_socios)))
+            if servico['data'] > hoje:
+                movimentos.append((servico['data'], -custo))
+        for despesa in self.dados['contasAPagar']:
+            pago = sum(pagamento['valor'] for pagamento in despesa['pagamentos'])
+            movimentos.append((despesa['vencimento'], pago - despesa['valor']))
+
+        menor = saldo = sum(self.calcular_saldo(conta) for conta in self.dados['contas']) - reserva
+        for distancia in range(DIAS_DA_PREVISAO + 1):
+            data = self.dia(distancia)
+            # O que está vencido entra em hoje.
+            saldo += sum(valor for dia, valor in movimentos if dia == data or (distancia == 0 and dia < data))
+            menor = min(menor, saldo)
+        return round(menor)
 
     def informar_extratos(self):
         """A conta digital fica com R$ 35 de diferença, de uma tarifa não lançada."""
@@ -459,6 +507,7 @@ def criar_dados(hoje):
     for meses_atras in range(MESES_DE_HISTORIA, 0, -1):
         demonstracao.criar_mes(meses_atras)
     demonstracao.criar_periodo_atual()
+    demonstracao.calibrar_saldo()
     demonstracao.informar_extratos()
     return demonstracao.dados
 

@@ -98,7 +98,7 @@ O `gerar_interface.py` junta HTML, CSS, scripts, fontes e imagens em um único `
 
 ## Demonstração
 
-Abre em uma pasta própria, separada da base do usuário. É recriada a cada abertura, com datas relativas a hoje, para sempre haver parcelas a vencer e em atraso. O backup fica desligado enquanto ela está aberta.
+Abre em uma pasta própria, separada da base do usuário. É recriada a cada abertura, com datas relativas a hoje, para sempre haver parcelas a vencer e em atraso, e uma previsão que fica negativa por poucos dias. O backup fica desligado enquanto ela está aberta.
 
 ## Pastas
 

@@ -325,13 +325,19 @@ function diasDoGrafico(pontos, { x, y }) {
 
 const ALTURA_DO_ROTULO = 20;
 const FOLGA_DO_ROTULO = 9;
+const ESPACO_ATE_A_LEGENDA = 20;
+const DIAS_SOB_O_ROTULO = 8;
 
-// `acima` diz de que lado da linha há espaço. Se a etiqueta não couber, vai para o outro.
-function rotuloDoGrafico(texto, altura, ponta, acima) {
-  const cabeAcima = altura - FOLGA_DO_ROTULO - ALTURA_DO_ROTULO >= 0;
-  const cabeAbaixo = altura + FOLGA_DO_ROTULO + ALTURA_DO_ROTULO <= ALTURA_DO_SALDO;
-  const ficaAcima = (acima && cabeAcima) || !cabeAbaixo;
-  const alto = ficaAcima ? altura - FOLGA_DO_ROTULO - ALTURA_DO_ROTULO : altura + FOLGA_DO_ROTULO;
+// `alturas` são as da linha no trecho da etiqueta, que fica acima ou abaixo de todas elas.
+function rotuloDoGrafico(texto, altura, ponta, alturas) {
+  const acima = Math.min(...alturas) - FOLGA_DO_ROTULO - ALTURA_DO_ROTULO;
+  const abaixo = Math.max(...alturas) + FOLGA_DO_ROTULO;
+  const cabeAcima = acima >= -ESPACO_ATE_A_LEGENDA;
+  const cabeAbaixo = abaixo + ALTURA_DO_ROTULO <= ALTURA_DO_SALDO;
+  const acimaEhMaisPerto = altura - acima - ALTURA_DO_ROTULO <= abaixo - altura;
+  let alto = altura - FOLGA_DO_ROTULO - ALTURA_DO_ROTULO; // sem espaço livre, junto do ponto
+  if (cabeAcima && (acimaEhMaisPerto || !cabeAbaixo)) alto = acima;
+  else if (cabeAbaixo) alto = abaixo;
   return `<span class="grafico-rotulo ${ponta}" style="top:${alto}px">${texto}</span>`;
 }
 
@@ -344,9 +350,10 @@ function graficoDaPrevisao(inicio, pontos) {
   const { x, y } = medidas;
   const ultimaData = somarDias(DIAS_DA_PREVISAO, hoje);
   const saldoFinal = pontos.at(-1).saldo;
-  // As etiquetas ficam do lado para onde a linha não vai.
-  const comecaCaindo = pontos[0].saldo < inicio;
-  const terminaSubindo = saldoFinal >= (pontos.at(-2)?.saldo ?? inicio);
+  const linha = [{ dia: 0, saldo: inicio }, ...pontos];
+  const alturasNoInicio = linha.filter(ponto => ponto.dia <= DIAS_SOB_O_ROTULO).map(ponto => y(ponto.saldo));
+  const antesDoFim = linha.findLastIndex(ponto => ponto.dia <= DIAS_DA_PREVISAO - DIAS_SOB_O_ROTULO);
+  const alturasNoFim = linha.slice(antesDoFim).map(ponto => y(ponto.saldo));
 
   const escala =
     marcas.map(marca => `<span style="top:${y(marca)}px">${formatarDinheiroCurto(marca)}</span>`).join('') +
@@ -365,12 +372,12 @@ function graficoDaPrevisao(inicio, pontos) {
     '<div class="grafico-area">' +
     desenhoDoSaldo(inicio, pontos, marcas, medidas) +
     `<i class="grafico-ponto no-inicio${inicio < 0 ? ' negativo' : ''}" style="top:${y(inicio)}px"></i>` +
-    rotuloDoGrafico(`Hoje · ${formatarDinheiro(inicio)}`, y(inicio), 'no-inicio', comecaCaindo) +
+    rotuloDoGrafico(`Hoje · ${formatarDinheiro(inicio)}`, y(inicio), 'no-inicio', alturasNoInicio) +
     rotuloDoGrafico(
       `${diaEMes(ultimaData)} · ${formatarDinheiro(saldoFinal)}`,
       y(saldoFinal),
       'no-fim',
-      terminaSubindo,
+      alturasNoFim,
     ) +
     diasDoGrafico(pontos, medidas) +
     '</div>' +
