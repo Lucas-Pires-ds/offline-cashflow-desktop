@@ -9,7 +9,8 @@ permissions:
 
 jobs:
   executavel:
-    runs-on: windows-latest
+    # No windows-latest, o WebView2 ignora a porta que o teste do executável usa.
+    runs-on: windows-2022
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
