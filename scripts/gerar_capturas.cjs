@@ -11,10 +11,6 @@ const LARGURA = 1366;
 const ALTURA = 860;
 const DESTINO = path.join(RAIZ, 'docs/imagens');
 
-const TEMAS = [
-  ['claro', ''],
-  ['escuro', '-escuro'],
-];
 const PAGINAS = [
   ['Fluxo de caixa', 'fluxo-de-caixa'],
   ['Fluxo de caixa', 'previsao', { trecho: '.quadro-da-previsao' }],
@@ -52,16 +48,14 @@ async function tirarCapturas() {
       },
     });
     await pagina.evaluate(() => document.fonts.ready);
+    await pagina.evaluate(() => aplicarTema('claro'));
     for (const [titulo, nome, { trecho, preparar } = {}] of PAGINAS) {
       await irPara(pagina, titulo);
       await pagina.getByRole('heading', { name: titulo, exact: true, level: 1 }).waitFor();
       await preparar?.(pagina);
       await pagina.mouse.move(700, 5);
       const alvo = trecho ? pagina.locator(trecho) : pagina;
-      for (const [tema, sufixo] of TEMAS) {
-        await pagina.evaluate(nome => aplicarTema(nome), tema);
-        await alvo.screenshot({ path: path.join(DESTINO, `${nome}${sufixo}.png`), animations: 'disabled' });
-      }
+      await alvo.screenshot({ path: path.join(DESTINO, `${nome}.png`), animations: 'disabled' });
     }
     conferirErros();
   } finally {

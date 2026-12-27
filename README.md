@@ -8,8 +8,7 @@ Controle financeiro para pequenas empresas de serviço, como marcenarias e serra
 
 O orçamento aprovado vira serviço, o serviço gera as parcelas, e tudo entra no caixa. Com isso o app responde quanto a empresa pode gastar hoje, se vai faltar dinheiro nos próximos 30 dias e quanto cada serviço deu de lucro.
 
-![Página Fluxo de caixa, com os saldos do dia e as pendências](docs/imagens/fluxo-de-caixa.png#gh-light-mode-only)
-![Página Fluxo de caixa, com os saldos do dia e as pendências](docs/imagens/fluxo-de-caixa-escuro.png#gh-dark-mode-only)
+![Página Fluxo de caixa, com os saldos do dia e as pendências](docs/imagens/fluxo-de-caixa.png)
 
 ## Download
 
@@ -31,8 +30,7 @@ Esta é a versão genérica: marca, nomes e valores são fictícios.
 
 **Caixa.** Nem todo o dinheiro da conta é da empresa: uma parte é lucro que os sócios ainda não retiraram. O app separa os dois e projeta o saldo dia a dia, com aviso quando ele vai ficar negativo.
 
-![Gráfico da previsão de saldo para os próximos 30 dias](docs/imagens/previsao.png#gh-light-mode-only)
-![Gráfico da previsão de saldo para os próximos 30 dias](docs/imagens/previsao-escuro.png#gh-dark-mode-only)
+![Gráfico da previsão de saldo para os próximos 30 dias](docs/imagens/previsao.png)
 
 **Orçamentos.** Itens com medidas, custos e margem desejada. O app calcula o preço mínimo e gera o PDF para o cliente.
 
@@ -44,7 +42,7 @@ Esta é a versão genérica: marca, nomes e valores são fictícios.
 
 | Orçamento | Serviços |
 |---|---|
-| ![Edição de um orçamento](docs/imagens/editor-orcamento.png#gh-light-mode-only)![Edição de um orçamento](docs/imagens/editor-orcamento-escuro.png#gh-dark-mode-only) | ![Lista de serviços](docs/imagens/servicos.png#gh-light-mode-only)![Lista de serviços](docs/imagens/servicos-escuro.png#gh-dark-mode-only) |
+| ![Edição de um orçamento](docs/imagens/editor-orcamento.png) | ![Lista de serviços](docs/imagens/servicos.png) |
 
 ## Detalhes técnicos
 
