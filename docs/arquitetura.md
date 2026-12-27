@@ -37,27 +37,18 @@ A base inteira é um JSON em uma única linha do SQLite. Cada gravação troca o
 
 Os dados de exemplo, com quase dois anos e cerca de 500 serviços, ocupam 650 KB. Nesse volume a troca compensa.
 
-Cada gravação informa a revisão de onde partiu:
+A base tem um número de revisão, que sobe 1 a cada gravação. Antes de gravar, o app confere se esse número ainda é o mesmo de quando a tela carregou os dados. Se não for, a base foi alterada por outro caminho, e o app recusa a gravação para não apagar essa alteração.
 
 ```mermaid
-sequenceDiagram
-  participant T as Página
-  participant G as gravacao.js
-  participant P as armazenamento.py
-  participant B as SQLite
-  T->>G: alterarDados
-  G->>G: aplica a mudança em uma cópia
-  G->>P: salvar(dados, revisão 41)
-  P->>P: confere estrutura e regras
-  P->>B: UPDATE ... WHERE revisao = 41
-  alt a base está na revisão 41
-    B-->>G: revisão 42
-    G->>T: troca o estado e redesenha
-  else a base está em outra
-    B-->>G: gravação recusada
-    G->>T: mostra o erro e mantém o estado
-  end
+flowchart LR
+  salvar[Salvar] --> validos([Dados válidos?])
+  validos -->|sim| revisao([Mesma revisão?])
+  revisao -->|sim| gravar[Grava]
+  validos -->|não| erro[Mostra o erro e não grava]
+  revisao -->|não| erro
 ```
+
+No código, o caminho é `alterarDados` em `gravacao.js` e depois `salvar` em `armazenamento.py`.
 
 ## Backup entre computadores
 
