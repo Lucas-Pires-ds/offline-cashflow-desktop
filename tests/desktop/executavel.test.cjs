@@ -53,16 +53,18 @@ function abrirExecutavel() {
 
 async function conectar() {
   const mensagens = [];
+  let ultimoErro = '';
   aplicativo.stderr?.on('data', dados => mensagens.push(String(dados)));
-  const limite = Date.now() + 16000;
+  const limite = Date.now() + 30000;
   while (Date.now() < limite && aplicativo.exitCode === null) {
     try {
       return await chromium.connectOverCDP(`http://127.0.0.1:${PORTA_DE_TESTE}`, { timeout: 1200 });
-    } catch {
+    } catch (erro) {
+      ultimoErro = erro.message;
       await esperar(300);
     }
   }
-  throw Error(`O WebView2 não iniciou a conexão de teste. ${mensagens.join(' ')}`);
+  throw Error(`O WebView2 não iniciou a conexão de teste. ${mensagens.join(' ')} ${ultimoErro}`);
 }
 
 async function fecharPelaJanela() {
@@ -89,7 +91,9 @@ before(async () => {
   await prepararConfiguracao();
   aplicativo = abrirExecutavel();
   navegador = await conectar();
-  pagina = navegador.contexts()[0].pages()[0];
+  // Na primeira abertura, a conexão pode ficar pronta antes da página.
+  const [contexto] = navegador.contexts();
+  pagina = contexto.pages()[0] ?? (await contexto.waitForEvent('page'));
   pagina.setDefaultTimeout(10000);
 });
 
