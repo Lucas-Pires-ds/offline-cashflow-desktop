@@ -8,6 +8,12 @@ Substitui a planilha de quem cuida do financeiro sozinho: orçamentos, serviços
 
 Python, pywebview, SQLite e JavaScript puro.
 
+## Download
+
+**[Baixar OfflineCashflow.exe](https://github.com/Lucas-Pires-ds/offline-cashflow-desktop/releases/latest/download/OfflineCashflow.exe)** (Windows 10 ou 11, 64 bits). Não precisa instalar: é só abrir o arquivo e clicar em **Abrir demonstração** para ver o app com dados de exemplo.
+
+O executável não tem assinatura digital, então o Windows pode exibir um aviso. Para continuar, clique em **Mais informações** e depois em **Executar assim mesmo**.
+
 ## Origem
 
 Um cliente assumiu o administrativo da empresa que tem com um sócio. O controle era em caderno, e depois passou para uma planilha de uma aba só. Informações se perdiam e os valores não batiam no fim do mês.
@@ -32,7 +38,7 @@ Esta é a versão genérica: marca, nomes e valores são fictícios.
 | ![Orçamentos](docs/imagens/orcamentos.png) | ![Análises](docs/imagens/analises.png) |
 | ![Serviços](docs/imagens/servicos.png) | ![Tema escuro](docs/imagens/fluxo-de-caixa-escuro.png) |
 
-## Como rodar
+## Como rodar pelo código
 
 Requer Windows, Python 3.11 (64 bits) e o WebView2 Runtime, que já vem no Windows 11.
 
@@ -43,7 +49,7 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe src\main.py
 ```
 
-O app abre vazio. **Abrir demonstração** carrega quase dois anos de dados de exemplo.
+O app abre vazio. A demonstração carrega quase dois anos de dados de exemplo.
 
 ## Testes
 
@@ -63,6 +69,8 @@ npm test                                                   # interface
 .\scripts\build.ps1      # dist\OfflineCashflow.exe
 npm run test:desktop     # testa o .exe
 ```
+
+Uma tag `v*` gera, testa e publica o executável pelo GitHub Actions.
 
 ## Detalhes técnicos
 
