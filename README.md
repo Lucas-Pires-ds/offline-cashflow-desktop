@@ -44,7 +44,7 @@ Esta é a versão genérica: marca, nomes e valores são fictícios.
 
 | Orçamento | Serviços |
 |---|---|
-| ![Edição de um orçamento](docs/imagens/editor-orcamento.png) | ![Lista de serviços](docs/imagens/servicos.png) |
+| ![Edição de um orçamento](docs/imagens/editor-orcamento.png#gh-light-mode-only)![Edição de um orçamento](docs/imagens/editor-orcamento-escuro.png#gh-dark-mode-only) | ![Lista de serviços](docs/imagens/servicos.png#gh-light-mode-only)![Lista de serviços](docs/imagens/servicos-escuro.png#gh-dark-mode-only) |
 
 ## Detalhes técnicos
 
