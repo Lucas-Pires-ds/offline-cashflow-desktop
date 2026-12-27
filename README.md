@@ -6,8 +6,6 @@ Substitui a planilha de quem cuida do financeiro sozinho: orçamentos, serviços
 
 ![Fluxo de caixa](docs/imagens/fluxo-de-caixa.png)
 
-Python, pywebview, SQLite e JavaScript puro.
-
 ## Download
 
 **[Baixar OfflineCashflow.exe](https://github.com/Lucas-Pires-ds/offline-cashflow-desktop/releases/latest/download/OfflineCashflow.exe)** (Windows 10 ou 11, 64 bits). Não precisa instalar: é só abrir o arquivo e clicar em **Abrir demonstração** para ver o app com dados de exemplo.
