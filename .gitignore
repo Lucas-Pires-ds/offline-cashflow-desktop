@@ -10,9 +10,6 @@ dist/
 
 # Dados operacionais e cópias de segurança
 dados-locais/
-data/
-outputs/
-var/
 backup-config.json
 *.sqlite3*
 *.log
