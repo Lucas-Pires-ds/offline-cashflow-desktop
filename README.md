@@ -92,7 +92,6 @@ Ao receber uma tag `v*`, o GitHub Actions gera, testa e publica o executável.
 ## Limitações
 
 - Só Windows, um usuário por vez.
-- Dois sócios fixos.
 - Se dois computadores mudarem os dados separadamente, é preciso escolher uma das bases. O app não junta as duas.
 - Os dados não são criptografados.
 
