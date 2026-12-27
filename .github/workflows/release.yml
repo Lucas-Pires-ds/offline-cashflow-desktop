@@ -1,0 +1,38 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  executavel:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Instalar dependências
+        run: |
+          python -m venv .venv
+          .\.venv\Scripts\python.exe -m pip install -r requirements.txt -r requirements-dev.txt
+          npm ci
+      - name: Gerar executável
+        run: .\scripts\build.ps1
+      - name: Testar executável
+        run: npm run test:desktop
+      - name: Publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create $env:GITHUB_REF_NAME dist\OfflineCashflow.exe `
+            --title "Offline Cashflow $env:GITHUB_REF_NAME" `
+            --notes "Baixe o OfflineCashflow.exe e abra. Requer Windows 10 ou 11 (64 bits) com WebView2."
