@@ -1,16 +1,25 @@
 # Offline Cashflow Desktop
 
-Controle financeiro para pequenas empresas de serviço, como marcenarias e serralherias. Aplicativo Windows, offline.
+[![Testes](https://github.com/Lucas-Pires-ds/offline-cashflow-desktop/actions/workflows/testes.yml/badge.svg?branch=main)](https://github.com/Lucas-Pires-ds/offline-cashflow-desktop/actions/workflows/testes.yml)
+[![Versão](https://img.shields.io/github/v/release/Lucas-Pires-ds/offline-cashflow-desktop?label=vers%C3%A3o)](https://github.com/Lucas-Pires-ds/offline-cashflow-desktop/releases/latest)
+[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)](LICENSE)
 
-Substitui a planilha de quem cuida do financeiro sozinho: orçamentos, serviços, parcelas e despesas ficam no mesmo lugar, e o app calcula o saldo disponível, a previsão de 30 dias e o lucro de cada serviço.
+Controle financeiro para pequenas empresas de serviço, como marcenarias e serralherias. É um aplicativo Windows que funciona sem internet e substitui a planilha de quem cuida do financeiro sozinho.
 
-![Fluxo de caixa](docs/imagens/fluxo-de-caixa.png)
+O orçamento aprovado vira serviço, o serviço gera as parcelas, e tudo entra no caixa. Com isso o app responde quanto a empresa pode gastar hoje, se vai faltar dinheiro nos próximos 30 dias e quanto cada serviço deu de lucro.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/imagens/fluxo-de-caixa-escuro.png">
+  <img alt="Página Fluxo de caixa, com os saldos do dia e as pendências" src="docs/imagens/fluxo-de-caixa.png">
+</picture>
 
 ## Download
 
-**[Baixar OfflineCashflow.exe](https://github.com/Lucas-Pires-ds/offline-cashflow-desktop/releases/latest/download/OfflineCashflow.exe)** (Windows 10 ou 11, 64 bits). Não precisa instalar: é só abrir o arquivo e clicar em **Abrir demonstração** para ver o app com dados de exemplo.
+**[Baixar OfflineCashflow.exe](https://github.com/Lucas-Pires-ds/offline-cashflow-desktop/releases/latest/download/OfflineCashflow.exe)** (Windows 10 ou 11, 64 bits)
 
-O executável não tem assinatura digital, então o Windows pode exibir um aviso. Para continuar, clique em **Mais informações** e depois em **Executar assim mesmo**.
+Não precisa instalar. Abra o arquivo e clique em **Abrir demonstração** para ver o app com quase dois anos de dados de exemplo.
+
+> O executável não tem assinatura digital, então o Windows pode exibir um aviso. Clique em **Mais informações** e depois em **Executar assim mesmo**.
 
 ## Origem
 
@@ -20,23 +29,41 @@ Primeiro montei uma planilha melhor para ele. Depois fiz este app, porque com pl
 
 Esta é a versão genérica: marca, nomes e valores são fictícios.
 
-## Funcionalidades
+## O que o app faz
 
-- Orçamentos com itens, custos, margem, preço mínimo e PDF
-- Serviços com parcelas, recebimento parcial, reagendamento, cancelamento e devolução
-- Contas a pagar, transferências e conciliação com o extrato
-- Previsão de caixa de 30 dias
-- Lucro dividido entre a empresa e os sócios, na proporção do que já foi recebido
-- Resultado anual por mês, cliente e tipo de serviço
-- Backup automático, inclusive com mais de um computador na mesma pasta
-- Tema claro e escuro
+**Caixa.** Nem todo o dinheiro da conta é da empresa: uma parte é lucro que os sócios ainda não retiraram. O app separa os dois e projeta o saldo dia a dia, com aviso quando ele vai ficar negativo.
 
-| | |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/imagens/previsao-escuro.png">
+  <img alt="Gráfico da previsão de saldo para os próximos 30 dias" src="docs/imagens/previsao.png">
+</picture>
+
+**Orçamentos.** Itens com medidas, custos e margem desejada. O app calcula o preço mínimo e gera o PDF para o cliente.
+
+**Serviços.** Parcelas em até 12 vezes, recebimento parcial, reagendamento e cancelamento com devolução.
+
+**Contas.** Despesas a pagar, transferências, retiradas dos sócios e conferência com o extrato do banco.
+
+**Análises.** Resultado do ano por mês, cliente e tipo de serviço.
+
+| Orçamento | Serviços |
 |---|---|
-| ![Orçamentos](docs/imagens/orcamentos.png) | ![Análises](docs/imagens/analises.png) |
-| ![Serviços](docs/imagens/servicos.png) | ![Tema escuro](docs/imagens/fluxo-de-caixa-escuro.png) |
+| ![Edição de um orçamento](docs/imagens/editor-orcamento.png) | ![Lista de serviços](docs/imagens/servicos.png) |
 
-## Como rodar pelo código
+## Detalhes técnicos
+
+**Tecnologias:** Python, pywebview, SQLite e JavaScript puro. O PDF é feito com ReportLab, e o executável, com PyInstaller.
+
+- **Centavos inteiros.** Nenhum valor é gravado com casas decimais, para as somas não acumularem erro de arredondamento.
+- **Lucro proporcional ao recebido.** Se o cliente pagou metade, só metade do lucro dos sócios fica reservada.
+- **Backup entre computadores.** Cada cópia leva um vetor de versões. Assim o app sabe se ela é mais nova, mais antiga ou se os dois computadores mudaram os dados separadamente. Comparar só a data não mostraria o último caso.
+- **Gravação.** Cada alteração é uma transação e informa a revisão de onde partiu. Se a base já estiver em outra, a gravação é recusada.
+- **Mudança de formato.** Uma base antiga é convertida em uma cópia, que só entra no lugar da original depois de validada.
+- **Testes.** Cobrem o backend, a interface em um navegador real e o próprio `.exe`. Também medem o contraste dos textos (WCAG AA) nos temas claro e escuro.
+
+A explicação completa está em [arquitetura](docs/arquitetura.md) e [modelo de dados](docs/modelo-de-dados.md).
+
+## Rodar pelo código
 
 Requer Windows, Python 3.11 (64 bits) e o WebView2 Runtime, que já vem no Windows 11.
 
@@ -47,9 +74,9 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe src\main.py
 ```
 
-O app abre vazio. A demonstração carrega quase dois anos de dados de exemplo.
+### Testes
 
-## Testes
+Requer também o Node.js.
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests   # backend
@@ -59,33 +86,20 @@ npx playwright install chromium
 npm test                                                   # interface
 ```
 
-`npm run lint` confere a formatação (Prettier e Ruff, em `requirements-dev.txt`).
-
-## Executável
+### Executável
 
 ```powershell
-.\scripts\build.ps1      # dist\OfflineCashflow.exe
+.\scripts\build.ps1      # gera dist\OfflineCashflow.exe
 npm run test:desktop     # testa o .exe
 ```
 
-Uma tag `v*` gera, testa e publica o executável pelo GitHub Actions.
-
-## Detalhes técnicos
-
-- **Gravação:** transação única com controle de concorrência otimista.
-- **Vários computadores:** um vetor de versões indica se o backup está à frente, atrás ou divergente.
-- **Migrações:** aplicadas em uma cópia, que só substitui a base depois de validada.
-- **Dinheiro:** sempre em centavos inteiros.
-- **Interface:** empacotada em um único HTML pelo `gerar_interface.py`.
-- **Acessibilidade:** os testes medem o contraste de texto (WCAG AA) nos dois temas.
-
-Mais em [arquitetura](docs/arquitetura.md) e [modelo de dados](docs/modelo-de-dados.md).
+Ao receber uma tag `v*`, o GitHub Actions gera, testa e publica o executável.
 
 ## Limitações
 
 - Só Windows, um usuário por vez.
 - Dois sócios fixos.
-- Bases que divergiram não são mescladas: é preciso escolher uma.
+- Se dois computadores mudarem os dados separadamente, é preciso escolher uma das bases. O app não junta as duas.
 - Os dados não são criptografados.
 
 ## Licença

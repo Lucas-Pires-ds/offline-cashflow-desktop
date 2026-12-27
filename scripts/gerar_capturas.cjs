@@ -11,14 +11,26 @@ const LARGURA = 1366;
 const ALTURA = 860;
 const DESTINO = path.join(RAIZ, 'docs/imagens');
 
-// `altura` aumenta a janela para mostrar mais da página.
 const PAGINAS = [
-  ['Fluxo de caixa', 'fluxo-de-caixa', { altura: 1500 }],
-  ['Análises', 'analises'],
-  ['Orçamentos', 'orcamentos'],
-  ['Serviços', 'servicos', { ordenar: 'Data' }],
+  ['Fluxo de caixa', 'fluxo-de-caixa'],
   ['Fluxo de caixa', 'fluxo-de-caixa-escuro', { tema: 'escuro' }],
+  ['Fluxo de caixa', 'previsao', { trecho: '.quadro-da-previsao' }],
+  ['Fluxo de caixa', 'previsao-escuro', { trecho: '.quadro-da-previsao', tema: 'escuro' }],
+  ['Serviços', 'servicos', { preparar: ordenarPelaDataMaisNova }],
+  ['Orçamentos', 'editor-orcamento', { preparar: abrirOrcamentoEnviado }],
 ];
+
+async function ordenarPelaDataMaisNova(pagina) {
+  const coluna = pagina.locator('thead th[data-coluna="Data"] button');
+  await coluna.click();
+  await coluna.click();
+}
+
+async function abrirOrcamentoEnviado(pagina) {
+  const linha = pagina.getByRole('row').filter({ hasText: 'Enviado' }).first();
+  await linha.getByRole('button', { name: 'Editar' }).click();
+  await pagina.getByRole('dialog').waitFor();
+}
 
 async function tirarCapturas() {
   const dados = JSON.parse(fs.readFileSync(DEMONSTRACAO, 'utf8'));
@@ -38,19 +50,14 @@ async function tirarCapturas() {
       },
     });
     await pagina.evaluate(() => document.fonts.ready);
-    for (const [titulo, nome, { altura = ALTURA, ordenar, tema = 'claro' } = {}] of PAGINAS) {
+    for (const [titulo, nome, { trecho, preparar, tema = 'claro' } = {}] of PAGINAS) {
       await pagina.evaluate(nome => aplicarTema(nome), tema);
-      await pagina.setViewportSize({ width: LARGURA, height: altura });
       await irPara(pagina, titulo);
       await pagina.getByRole('heading', { name: titulo, exact: true, level: 1 }).waitFor();
-      if (ordenar) {
-        // O primeiro clique ordena do mais antigo para o mais novo.
-        const coluna = pagina.locator(`thead th[data-coluna="${ordenar}"] button`);
-        await coluna.click();
-        await coluna.click();
-      }
+      await preparar?.(pagina);
       await pagina.mouse.move(700, 5);
-      await pagina.screenshot({ path: path.join(DESTINO, `${nome}.png`) });
+      const alvo = trecho ? pagina.locator(trecho) : pagina;
+      await alvo.screenshot({ path: path.join(DESTINO, `${nome}.png`), animations: 'disabled' });
     }
     conferirErros();
   } finally {
