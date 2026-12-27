@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offline Cashflow | Gestão financeira</title>
+
+<!-- Tema informado pelo Python, aplicado antes de a tela aparecer. -->
+<script>
+  const temaInformado = /^#tema=(claro|escuro)$/.exec(location.hash)?.[1];
+  if (temaInformado) document.documentElement.dataset.tema = temaInformado;
+</script>
+
+<!-- Em caso de empate, vale a regra do arquivo que vem depois. -->
+<link rel="stylesheet" href="styles/fontes.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/layout.css">
+<link rel="stylesheet" href="styles/botoes.css">
+<link rel="stylesheet" href="styles/painel.css">
+<link rel="stylesheet" href="styles/tabelas.css">
+<link rel="stylesheet" href="styles/campos.css">
+<link rel="stylesheet" href="styles/calendario.css">
+<link rel="stylesheet" href="styles/gaveta-servico.css">
+<link rel="stylesheet" href="styles/formularios.css">
+<link rel="stylesheet" href="styles/editor-orcamento.css">
+<link rel="stylesheet" href="styles/dialogos.css">
+<link rel="stylesheet" href="styles/backup.css">
+<link rel="stylesheet" href="styles/responsivo.css">
+</head>
+<body>
+
+<!-- O menu e as páginas são desenhados por scripts/navegacao.js. -->
+<div class="estrutura">
+  <aside>
+    <div class="marca">
+      <img id="logotipo" alt="Offline Cashflow" width="1536" height="1024" src="../assets/logo.png">
+      <img class="simbolo" alt="Offline Cashflow" width="192" height="192" src="../assets/simbolo.png">
+    </div>
+    <button class="botao abrir-menu" type="button" id="abrir-menu" data-acao="menu" aria-controls="menu" aria-expanded="false">Menu</button>
+    <nav id="menu" aria-label="Seções"></nav>
+    <div class="aviso-de-base" id="aviso-de-base"></div>
+  </aside>
+  <!-- Fora do menu para não ser cortado pela rolagem dele. -->
+  <button class="recolher-menu" id="recolher-menu" type="button" data-acao="recolher-menu" aria-controls="menu" aria-expanded="true" aria-label="Recolher menu"></button>
+  <main id="pagina"></main>
+</div>
+
+<dialog id="janela"><form id="formulario" novalidate></form></dialog>
+
+<dialog id="painel-de-detalhes" aria-labelledby="detalhes-titulo"></dialog>
+
+<dialog id="janela-de-confirmacao" class="janela-de-confirmacao" aria-labelledby="confirmacao-titulo" aria-describedby="confirmacao-descricao">
+  <form method="dialog">
+    <div class="janela-topo"><h2 id="confirmacao-titulo"></h2><p id="confirmacao-descricao" class="texto-de-apoio"></p></div>
+    <div class="janela-acoes">
+      <button class="botao" id="confirmacao-voltar" value="voltar" autofocus>Voltar</button>
+      <button class="botao principal" id="confirmacao-confirmar" value="confirmar"></button>
+    </div>
+  </form>
+</dialog>
+
+<div id="aviso" class="aviso" role="status"></div>
+
+<div id="dica-do-menu" class="dica-do-menu" aria-hidden="true" hidden></div>
+
+<!-- Cada arquivo só pode usar, ao carregar, o que vem antes dele. -->
+<script src="scripts/core/utilidades.js"></script>
+<script src="scripts/core/datas.js"></script>
+<script src="scripts/core/constantes.js"></script>
+<script src="scripts/core/textos.js"></script>
+<script src="scripts/core/numeros.js"></script>
+<script src="scripts/core/estado.js"></script>
+<script src="scripts/core/ponte-desktop.js"></script>
+<script src="scripts/core/gravacao.js"></script>
+
+<script src="scripts/domain/tema.js"></script>
+<script src="scripts/domain/clientes.js"></script>
+<script src="scripts/domain/contas.js"></script>
+<script src="scripts/domain/socios.js"></script>
+<script src="scripts/domain/itens.js"></script>
+<script src="scripts/domain/tipos-de-item.js"></script>
+<script src="scripts/domain/orcamentos.js"></script>
+<script src="scripts/domain/servicos.js"></script>
+<script src="scripts/domain/parcelas.js"></script>
+<script src="scripts/domain/despesas.js"></script>
+<script src="scripts/domain/movimentacoes.js"></script>
+<script src="scripts/domain/fluxo-de-caixa.js"></script>
+<script src="scripts/domain/analises.js"></script>
+
+<script src="scripts/components/icones.js"></script>
+<script src="scripts/components/elementos.js"></script>
+<script src="scripts/components/tabela.js"></script>
+<script src="scripts/components/busca.js"></script>
+<script src="scripts/components/campos.js"></script>
+<script src="scripts/components/leitura-formulario.js"></script>
+<script src="scripts/components/calendario.js"></script>
+<script src="scripts/components/dialogos.js"></script>
+<script src="scripts/components/avisos.js"></script>
+<script src="scripts/components/menu-lateral.js"></script>
+<script src="scripts/components/gaveta-servico.js"></script>
+
+<script src="scripts/pages/painel.js"></script>
+<script src="scripts/pages/analises.js"></script>
+<script src="scripts/pages/orcamentos.js"></script>
+<script src="scripts/pages/editor-orcamento.js"></script>
+<script src="scripts/pages/orcamento-pdf.js"></script>
+<script src="scripts/pages/servicos.js"></script>
+<script src="scripts/pages/divisao-lucro.js"></script>
+<script src="scripts/pages/custo-por-conta.js"></script>
+<script src="scripts/pages/cancelamento.js"></script>
+<script src="scripts/pages/formulario-servico.js"></script>
+<script src="scripts/pages/a-receber.js"></script>
+<script src="scripts/pages/recebimentos.js"></script>
+<script src="scripts/pages/a-pagar.js"></script>
+<script src="scripts/pages/contas.js"></script>
+<script src="scripts/pages/movimentacoes.js"></script>
+<script src="scripts/pages/retiradas.js"></script>
+<script src="scripts/pages/clientes.js"></script>
+<script src="scripts/pages/pecas-e-servicos.js"></script>
+<script src="scripts/pages/demonstracao.js"></script>
+<script src="scripts/pages/configuracoes.js"></script>
+<script src="scripts/pages/backup.js"></script>
+
+<script src="scripts/navegacao.js"></script>
+<script src="scripts/acoes.js"></script>
+<script src="scripts/main.js"></script>
+</body>
+</html>

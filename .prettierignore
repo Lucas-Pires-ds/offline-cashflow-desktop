@@ -1,0 +1,8 @@
+build/
+dist/
+data/
+outputs/
+node_modules/
+.venv/
+package-lock.json
+*.md

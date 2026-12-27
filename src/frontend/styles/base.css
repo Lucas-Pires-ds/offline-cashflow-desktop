@@ -1,0 +1,186 @@
+/* light-dark(claro, escuro). Segue o Windows; data-tema força um dos dois. */
+:root {
+  color-scheme: light dark;
+  font-family: 'Instrument Sans', 'Segoe UI', system-ui, sans-serif;
+
+  --texto: light-dark(#1a2238, #e4e9f5);
+  --texto-suave: light-dark(#566079, #a3aec7);
+  --titulo: light-dark(#1d2b4f, #eef2fb);
+  --texto-de-nota: light-dark(#2d4373, #c3d0ee);
+  --texto-indisponivel: light-dark(#abb3c6, #5f6b88);
+
+  /* `destaque` é fundo de botão, sempre com texto branco; `link` é texto e ícone. */
+  --marca: light-dark(#1d2b4f, #2a3a66);
+  --destaque: light-dark(#2f4b9c, #4162bd);
+  --destaque-ativo: light-dark(#243b7d, #4a6bc6);
+  --link: light-dark(#2f4b9c, #9cb4f5);
+  --foco: light-dark(#4a6bc9, #8ba6f0);
+  --selecao: light-dark(#ccdafa, #3c5190);
+
+  --fundo: light-dark(#f4f5fa, #0f1522);
+  --superficie: light-dark(#ffffff, #171e2e);
+  --fundo-suave: light-dark(#edf0f8, #212b42);
+  --fundo-da-linha: light-dark(#f7f8fc, #1b2438);
+  --fundo-da-previa: light-dark(#f3f5fb, #131a29);
+  --fundo-pressionado: light-dark(#dfe6f4, #303d5e);
+  --fundo-indisponivel: light-dark(#f6f7fb, #1a2234);
+
+  --linha: light-dark(#dbe0ec, #2b3550);
+  --contorno: light-dark(#c2cadc, #45526f);
+  --contorno-forte: light-dark(#8d9cc4, #6a7ba6);
+  --contorno-indisponivel: light-dark(#e5e9f2, #2b3550);
+
+  --menu-fundo: light-dark(#eff1f8, #131a2a);
+  --menu-texto: light-dark(#384868, #b9c4dd);
+  --menu-ao-passar: light-dark(#e5eaf5, #202a42);
+  --menu-atual: light-dark(#dee6f7, #28365a);
+  --menu-atual-contorno: light-dark(#ccd6ea, #3b4c7a);
+
+  --coluna-fundo: light-dark(#eff2f9, #1d2740);
+  --coluna-texto: light-dark(#455579, #aebad6);
+
+  /* `erro` é texto; `erro-fundo` é fundo de botão. */
+  --erro: light-dark(#993f2f, #f2a391);
+  --erro-fundo: light-dark(#993f2f, #a84a38);
+  --erro-ativo: light-dark(#803323, #bd5642);
+  --atencao: light-dark(#863e2e, #f3ab98);
+  --alerta-fundo: light-dark(#faebe4, #43261f);
+  --alerta-contorno: light-dark(#e4b5a9, #7c4537);
+
+  --comum-texto: light-dark(#2f4a86, #b4c8f7);
+  --comum-fundo: light-dark(#e8edf9, #26345a);
+  --neutra-texto: light-dark(#465474, #b8c3da);
+  --neutra-fundo: light-dark(#eef1f7, #293349);
+  --preparo-texto: light-dark(#7a4a00, #f2cb80);
+  --preparo-fundo: light-dark(#fbefd2, #43341a);
+  --aguardando-texto: light-dark(#1f4f8a, #a3cbf7);
+  --aguardando-fundo: light-dark(#e2edfa, #1d3553);
+  --positiva-texto: light-dark(#1d653a, #93dbae);
+  --positiva-fundo: light-dark(#dff2e5, #1b3d2a);
+  --concluida-texto: light-dark(#294389, #bccbfa);
+  --concluida-fundo: light-dark(#d5e0f6, #2d3e70);
+  --encerrada-texto: light-dark(#5a647c, #a3aec7);
+  --encerrada-contorno: light-dark(#c8cfdf, #4a5674);
+
+  --grafico-saldo: light-dark(#3f63c2, #86a3f0);
+  --grafico-area: light-dark(#3f63c221, #86a3f026);
+  --grafico-negativo: light-dark(#993f2f24, #f2a3912b);
+  --grafico-entrada: light-dark(#3a9a68, #4fb880);
+  --grafico-saida: light-dark(#c9694c, #e08a6d);
+  --grafico-grade: light-dark(#e8ecf5, #2a3450);
+  --grafico-zero: light-dark(#a3afca, #5d6a8a);
+  --grafico-mira: light-dark(#8f9cba, #6f7d9e);
+
+  --sombra-leve: light-dark(#16203a26, #00000066);
+  --sombra: light-dark(#16203a38, #00000080);
+  --sombra-forte: light-dark(#16203a55, #000000a6);
+  --veu: light-dark(#141d36aa, #05080fbf);
+  --veu-leve: light-dark(#141d3644, #05080f80);
+
+  --arredondamento: 14px;
+}
+
+:root[data-tema='claro'] {
+  color-scheme: light;
+}
+
+:root[data-tema='escuro'] {
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--texto);
+  background: var(--fundo);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+::selection {
+  color: var(--titulo);
+  background: var(--selecao);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+summary {
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.56;
+  cursor: progress;
+}
+
+:is(button, a, input, select, textarea, summary, [tabindex='0']):focus-visible {
+  outline: 2px solid var(--foco);
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+p,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+h1 {
+  font-size: 2.25rem;
+  line-height: 1.12;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+h1:focus {
+  outline: 0;
+}
+
+h2 {
+  font-size: 1.125rem;
+  line-height: 1.3;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+small {
+  display: block;
+  color: var(--texto-suave);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.texto-de-apoio {
+  margin-top: 4px;
+  color: var(--texto-suave);
+  font-size: 0.875rem;
+}
+
+.so-para-leitor-de-tela {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.icone {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}

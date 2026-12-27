@@ -1,0 +1,487 @@
+/* Quadros, usados em todas as páginas */
+.quadro {
+  min-width: 0;
+  margin-top: 16px;
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: var(--arredondamento);
+}
+
+.quadro-topo {
+  padding: 15px 17px;
+}
+
+.quadro-nota {
+  padding: 0 17px 12px;
+  color: var(--texto-suave);
+  font-size: 0.8125rem;
+}
+
+.quadro-titulo {
+  display: grid;
+  gap: 3px;
+  padding-block: 13px 11px;
+  border-bottom: 1px solid var(--linha);
+}
+
+/* Saldos */
+.indicadores {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr) auto) minmax(0, 1fr);
+  gap: 8px;
+}
+
+.sinal-da-conta {
+  align-self: center;
+  width: 18px;
+  color: var(--texto-suave);
+  font-size: 1.625rem;
+  font-weight: 500;
+  line-height: 1;
+  text-align: center;
+}
+
+.sinal-da-conta .icone {
+  display: block;
+  width: 18px;
+  height: 18px;
+  stroke-width: 2;
+}
+
+.indicador {
+  min-width: 0;
+  padding: 15px 17px 14px;
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: var(--arredondamento);
+}
+
+.indicador h2 {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--texto-suave);
+}
+
+.indicador-valor {
+  margin-top: 5px;
+  font-size: 1.625rem;
+  line-height: 1.15;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.indicador-apoio {
+  margin-top: 6px;
+  color: var(--texto-suave);
+  font-size: 0.8125rem;
+}
+
+.indicador.destaque {
+  color: #f3f6fd;
+  background: var(--marca);
+  border-color: var(--marca);
+}
+
+.indicador.destaque :is(h2, .indicador-apoio) {
+  color: #c8d7f3;
+}
+
+.indicador.destaque .erro {
+  color: #ffd0bc;
+}
+
+/* Pendências */
+.atencao-lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.atencao-lista li {
+  display: flex;
+  align-items: center;
+  gap: 8px 16px;
+  min-height: 52px;
+  padding: 7px 17px;
+  border-top: 1px solid var(--linha);
+}
+
+.atencao-texto {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+}
+
+.atencao-valor {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.atencao-lista .botao {
+  min-width: 124px;
+}
+
+/* Prazos e movimento do mês */
+.area-do-caixa {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.area-do-caixa .quadro {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0;
+}
+
+/* O saldo do mês fica no pé, mesmo quando o quadro ao lado é mais alto. */
+.linhas-de-valor {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  margin: 0;
+}
+
+.linha-de-total {
+  margin-top: auto;
+}
+
+.linhas-de-valor div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 17px;
+  border-top: 1px solid var(--linha);
+}
+
+.linhas-de-valor div:first-child {
+  border-top: 0;
+}
+
+.linhas-de-valor dd {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.linha-de-total {
+  font-weight: 650;
+  background: var(--fundo-da-linha);
+  border-radius: 0 0 var(--arredondamento) var(--arredondamento);
+}
+
+/* Previsão. As alturas são fixas e combinam com as medidas de painel.js. */
+.quadro-da-previsao {
+  overflow: hidden;
+}
+
+.grafico-legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--texto-suave);
+  font-size: 0.8125rem;
+}
+
+.grafico-legenda li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.grafico-legenda li::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--cor-da-serie);
+}
+
+.grafico-legenda .do-saldo::before {
+  width: 16px;
+  height: 2px;
+  border-radius: 0;
+}
+
+.grafico,
+.grafico-legenda {
+}
+
+.do-saldo {
+  --cor-da-serie: var(--grafico-saldo);
+}
+
+.da-entrada {
+  --cor-da-serie: var(--grafico-entrada);
+}
+
+.da-saida {
+  --cor-da-serie: var(--grafico-saida);
+}
+
+.grafico {
+  display: grid;
+  grid-template-columns: 68px minmax(0, 1fr);
+  column-gap: 10px;
+  margin: 0;
+  padding: 6px 22px 14px 17px;
+  color: var(--texto-suave);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.grafico-escala,
+.grafico-area {
+  position: relative;
+  height: 270px;
+}
+
+.grafico-escala span {
+  position: absolute;
+  right: 0;
+  translate: 0 -50%;
+  white-space: nowrap;
+}
+
+.grafico svg {
+  display: block;
+  width: 100%;
+  height: 190px;
+  overflow: visible;
+}
+
+.grafico path {
+  vector-effect: non-scaling-stroke;
+}
+
+.grafico :is(.grafico-grade, .grafico-zero, .grafico-linha) {
+  fill: none;
+}
+
+.grafico-grade {
+  stroke: var(--grafico-grade);
+}
+
+.grafico-zero {
+  stroke: var(--grafico-zero);
+}
+
+.grafico-preenchimento {
+  fill: var(--grafico-area);
+}
+
+.grafico-linha {
+  stroke: var(--grafico-saldo);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.negativo .grafico-preenchimento {
+  fill: var(--grafico-negativo);
+}
+
+.negativo .grafico-linha {
+  stroke: var(--erro);
+}
+
+/* Linha de base das barras. */
+.grafico-area::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 236px;
+  border-top: 1px solid var(--linha);
+}
+
+/* Um dia com movimento. --marca é a posição do dia na faixa. */
+.grafico-dia {
+  position: absolute;
+  inset-block: 0;
+}
+
+.grafico-dia > *,
+.grafico-ponto.no-inicio {
+  position: absolute;
+  left: var(--marca, 0%);
+}
+
+.grafico-mira {
+  inset-block: 0;
+  border-left: 1px dashed var(--grafico-mira);
+  visibility: hidden;
+}
+
+.grafico-ponto {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--grafico-saldo);
+  box-shadow: 0 0 0 2px var(--superficie);
+  translate: -50% -50%;
+}
+
+.grafico-ponto.negativo {
+  background: var(--erro);
+}
+
+.grafico-barra {
+  width: 8px;
+  translate: -50%;
+}
+
+.grafico-barra.entra {
+  background: var(--grafico-entrada);
+  border-radius: 3px 3px 0 0;
+}
+
+.grafico-barra.sai {
+  background: var(--grafico-saida);
+  border-radius: 0 0 3px 3px;
+}
+
+.grafico .grafico-detalhe {
+  top: 4px;
+  left: calc(var(--marca) + 12px);
+  z-index: 2;
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 2px 16px;
+  padding: 9px 11px;
+  border: 1px solid var(--linha);
+  border-radius: 9px;
+  background: var(--superficie);
+  box-shadow: 0 6px 18px var(--sombra-leve);
+  color: var(--texto);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.grafico .detalhe-a-esquerda .grafico-detalhe {
+  right: calc(100% - var(--marca) + 12px);
+  left: auto;
+}
+
+.grafico-detalhe strong {
+  grid-column: 1 / -1;
+  padding-bottom: 2px;
+}
+
+.grafico-detalhe span:nth-child(odd) {
+  text-align: right;
+}
+
+.grafico-detalhe span:nth-child(even) {
+  color: var(--texto-suave);
+}
+
+.grafico-dia:hover :is(.grafico-mira, .grafico-detalhe) {
+  visibility: visible;
+}
+
+.grafico-dia:hover .grafico-ponto {
+  scale: 1.35;
+}
+
+.grafico-rotulo {
+  position: absolute;
+  z-index: 1;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--superficie);
+  color: var(--texto);
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.grafico-rotulo.no-inicio {
+  left: 8px;
+}
+
+.grafico-rotulo.no-fim {
+  right: 0;
+}
+
+.grafico-datas {
+  grid-column: 2;
+  position: relative;
+  height: 18px;
+  margin-top: 4px;
+}
+
+.grafico-datas span {
+  position: absolute;
+  translate: -50%;
+  white-space: nowrap;
+}
+
+.grafico-datas span:first-child {
+  translate: 0;
+}
+
+.grafico-datas span:last-child {
+  translate: -100%;
+}
+
+.previsao-vazia {
+  padding: 0 17px 14px;
+  color: var(--texto-suave);
+  font-size: 0.875rem;
+}
+
+.previsao {
+  border-top: 1px solid var(--linha);
+}
+
+.previsao:not([open]) > :not(summary) {
+  display: none;
+}
+
+.previsao summary {
+  padding: 12px 17px;
+  font-weight: 650;
+  font-size: 0.875rem;
+  color: var(--link);
+}
+
+.previsao summary small {
+  display: inline;
+  margin-left: 10px;
+  color: var(--texto-suave);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+.previsao summary:hover {
+  background: var(--fundo-da-linha);
+}
+
+/* Páginas Análises e Configurações */
+.escolha-do-ano,
+.escolha-do-tema {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--texto-suave);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.escolha-do-tema {
+  padding: 0 17px 17px;
+}
+
+.escolha-do-ano select,
+.escolha-do-tema select {
+  width: auto;
+  min-width: 96px;
+}

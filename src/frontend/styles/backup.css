@@ -1,0 +1,29 @@
+.backup-conteudo {
+  display: grid;
+  gap: 8px;
+  padding: 0 17px 17px;
+}
+
+.backup-pasta {
+  padding: 10px 12px;
+  background: var(--fundo-suave);
+  border-radius: 8px;
+}
+
+.backup-pasta small {
+  margin-bottom: 2px;
+}
+
+.backup-caminho {
+  overflow-wrap: anywhere;
+}
+
+.backup-acoes {
+  justify-content: flex-start;
+  margin-top: 4px;
+}
+
+.backup-resumo {
+  display: grid;
+  gap: 12px;
+}

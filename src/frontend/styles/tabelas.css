@@ -1,0 +1,471 @@
+.filtros {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filtros select {
+  width: auto;
+}
+
+.campo-de-busca {
+  position: relative;
+  display: block;
+}
+
+.campo-de-busca > .icone {
+  position: absolute;
+  left: 11px;
+  top: 12px;
+  color: var(--texto-suave);
+  pointer-events: none;
+}
+
+.campo-de-busca input {
+  min-width: 300px;
+  padding-left: 35px;
+}
+
+/* A contagem vem dentro de #resultados. O display: contents a deixa subir para a linha da busca. */
+.quadro-de-busca {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+}
+
+.quadro-de-busca > .quadro-topo {
+  grid-area: 1 / 2;
+}
+
+#resultados {
+  display: contents;
+}
+
+#resultados > * {
+  grid-column: 1 / -1;
+}
+
+#resultados > .contagem {
+  grid-area: 1 / 1;
+  padding: 0 0 0 17px;
+  color: var(--texto-suave);
+  font-weight: 600;
+}
+
+.servico-filtrado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  color: var(--texto-suave);
+  font-size: 0.875rem;
+  margin: 0 0 10px;
+}
+
+.tabela-rolagem {
+  overflow-x: auto;
+  border-radius: 0 0 var(--arredondamento) var(--arredondamento);
+}
+
+/* Umas oito linhas. A meia linha no fim mostra que há mais. */
+.tabela-rolagem.com-altura-limitada {
+  max-height: 424px;
+  overflow-y: auto;
+}
+
+.com-altura-limitada thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  box-shadow: 0 1px 0 var(--linha);
+}
+
+.paginas-da-tabela {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 9px 12px 9px 17px;
+  border-top: 1px solid var(--linha);
+  color: var(--texto-suave);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.trocar-de-pagina {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tabela-em-paginas .tabela-rolagem:not(:last-child) {
+  border-radius: 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+  text-align: left;
+  font-family: 'DM Sans', 'Segoe UI', sans-serif;
+}
+
+table :is(.botao, .etiqueta) {
+  font-family: 'Instrument Sans', 'Segoe UI', sans-serif;
+}
+
+:is(thead th, td, .nome-do-registro) {
+  padding: 11px 12px;
+  border-top: 1px solid var(--linha);
+}
+
+thead th {
+  background: var(--coluna-fundo);
+  color: var(--coluna-texto);
+  font-size: 0.8125rem;
+  font-weight: 650;
+}
+
+/* A seta fica fora do texto, para não alargar a coluna. */
+.ordenar {
+  position: relative;
+  margin-block: -5px;
+  padding: 5px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-weight: inherit;
+}
+
+.ordenar .icone {
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: 12px;
+  height: 12px;
+  stroke-width: 2.6;
+  translate: 2px -50%;
+  opacity: 0;
+}
+
+/* Na última coluna, a seta sairia da tabela pela direita. */
+th:last-child .ordenar .icone {
+  right: 100%;
+  left: auto;
+  translate: -2px -50%;
+}
+
+.ordenar:is(:hover, :focus-visible) .icone {
+  opacity: 0.5;
+}
+
+th[aria-sort] .ordenar {
+  color: var(--link);
+}
+
+th[aria-sort] .ordenar .icone {
+  opacity: 1;
+}
+
+td {
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+td.coluna-texto:not(.celula-vazia) {
+  font-size: 0.9375rem;
+  font-weight: 475;
+  line-height: 1.38;
+}
+
+.coluna-numero {
+  text-align: right;
+}
+
+/* Orçamentos é a tabela mais larga: aperta as colunas para caber em um notebook. */
+@container (max-width: 1200px) {
+  table:has([data-coluna='Preço mínimo']) :is(thead th, td, .nome-do-registro) {
+    padding-inline: 8px;
+  }
+
+  table:has([data-coluna='Preço mínimo']) :is(thead th, td, .nome-do-registro):first-child {
+    padding-left: 12px;
+  }
+
+  table:has([data-coluna='Preço mínimo']) :is(thead th, td):last-child {
+    padding-right: 12px;
+  }
+}
+
+@container (min-width: 1201px) {
+  table:has([data-coluna='Preço mínimo']) .coluna-curta {
+    padding-inline: 8px;
+  }
+
+  :is(
+    [data-coluna='Preço mínimo'],
+    [data-titulo='Preço mínimo'],
+    [data-coluna='Valor orçado'],
+    [data-titulo='Valor orçado']
+  ) {
+    padding-inline: 28px 8px;
+  }
+}
+
+.coluna-texto {
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Uma coluna estreita partiria a palavra ao meio. */
+thead th.coluna-texto {
+  white-space: nowrap;
+}
+
+.coluna-curta,
+.celula-vazia {
+  text-align: center;
+}
+
+.coluna-curta {
+  width: 1%;
+}
+
+.nome-do-registro {
+  font-size: 0.90625rem;
+  font-weight: 620;
+}
+
+.nome-do-registro.coluna-texto {
+  min-width: 104px;
+  max-width: 260px;
+}
+
+.nome-do-registro small {
+  font-weight: 400;
+}
+
+tbody tr:hover {
+  background: var(--fundo-da-linha);
+}
+
+tfoot :is(td, .nome-do-registro) {
+  font-weight: 650;
+  background: var(--fundo-da-linha);
+}
+
+td[data-titulo='Ações'] {
+  white-space: normal;
+  min-width: 102px;
+}
+
+td[data-titulo='Ações'] .botao {
+  margin: 2px 0;
+  white-space: nowrap;
+}
+
+:is(th[data-coluna='Ações'], td[data-titulo='Ações']) {
+  position: sticky;
+  right: 0;
+}
+
+/* Mostra que a tabela rola. É um elemento à parte porque box-shadow não funciona em células
+   com border-collapse. */
+:is(th[data-coluna='Ações'], td[data-titulo='Ações'])::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  right: 100%;
+  width: 14px;
+  background: linear-gradient(to left, var(--sombra-leve), transparent);
+  pointer-events: none;
+  opacity: 0;
+}
+
+@supports (animation-timeline: scroll()) {
+  .tabela-rolagem {
+    scroll-timeline: --rolagem-da-tabela inline;
+  }
+
+  :is(th[data-coluna='Ações'], td[data-titulo='Ações'])::after {
+    animation: sombra-das-acoes linear both;
+    animation-timeline: --rolagem-da-tabela;
+  }
+}
+
+@keyframes sombra-das-acoes {
+  0%,
+  97% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+td[data-titulo='Ações'] {
+  background: var(--superficie);
+}
+
+tbody tr:hover td[data-titulo='Ações'] {
+  background: var(--fundo-da-linha);
+}
+
+/* Ordem: a ação que toda linha tem, as que só algumas têm e o botão com texto. */
+.acoes-da-linha {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.acoes-da-linha .botao:not(.so-icone) {
+  min-width: 112px;
+}
+
+th[data-coluna='Ações'] {
+  text-align: left;
+}
+
+td[data-titulo='Serviço'] {
+  min-width: 123px;
+}
+
+/* 1050px de área corresponde a uma janela de uns 1320px. */
+@container (min-width: 1050px) {
+  .nome-do-registro.coluna-texto {
+    min-width: 138px;
+  }
+
+  td[data-titulo='Serviço'] {
+    min-width: 164px;
+  }
+
+  /* Em Orçamentos, o espaço extra vai para a coluna Pendências. */
+  table:has([data-coluna='Preço mínimo']) .nome-do-registro.coluna-texto {
+    min-width: 104px;
+  }
+
+  table:has([data-coluna='Preço mínimo']) td[data-titulo='Serviço'] {
+    min-width: 123px;
+  }
+
+  table:has([data-coluna='Preço mínimo']) td[data-titulo='Pendências'] {
+    min-width: 168px;
+  }
+}
+
+.servico-resumo {
+  display: block;
+}
+
+.servico-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--link);
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  font-size: 0.8125rem;
+  font-weight: 650;
+}
+
+.servico-link .icone {
+  width: 15px;
+  height: 15px;
+}
+
+.servico-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.vazio {
+  padding: 16px 17px;
+  border-top: 1px solid var(--linha);
+  color: var(--texto-suave);
+}
+
+.etiqueta {
+  display: inline-block;
+  max-width: 100%;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--comum-fundo);
+  color: var(--comum-texto);
+  font-size: 0.75rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.etiqueta.atencao {
+  color: var(--atencao);
+  background: var(--alerta-fundo);
+}
+
+.etiqueta.neutra {
+  color: var(--neutra-texto);
+  background: var(--neutra-fundo);
+}
+
+/* Qual situação usa qual cor está em elementos.js. */
+.etiqueta.em-preparo {
+  color: var(--preparo-texto);
+  background: var(--preparo-fundo);
+}
+
+.etiqueta.aguardando {
+  color: var(--aguardando-texto);
+  background: var(--aguardando-fundo);
+}
+
+.etiqueta.positiva {
+  color: var(--positiva-texto);
+  background: var(--positiva-fundo);
+}
+
+.etiqueta.concluida {
+  color: var(--concluida-texto);
+  background: var(--concluida-fundo);
+}
+
+.etiqueta.encerrada {
+  color: var(--encerrada-texto);
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--encerrada-contorno);
+}
+
+.erro {
+  color: var(--erro);
+}
+
+.pendencias {
+  max-width: 32ch;
+  margin-inline: auto;
+  white-space: normal;
+  color: var(--atencao);
+  font-size: 0.8125rem;
+}
+
+.pendencias[data-dica] {
+  width: fit-content;
+  cursor: help;
+}
+
+:is(th[data-coluna='Pendências'], td[data-titulo='Pendências']) {
+  text-align: center;
+}
+
+td[data-titulo='Pendências'] {
+  min-width: 96px;
+}
+
+td[data-titulo='Situação'] .etiqueta {
+  display: block;
+  text-align: center;
+}

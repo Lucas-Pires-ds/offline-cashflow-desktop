@@ -1,0 +1,130 @@
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 7px 14px;
+  border: 1px solid var(--contorno);
+  border-radius: 8px;
+  background: var(--superficie);
+  color: var(--titulo);
+  font-size: 0.875rem;
+  font-weight: 650;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.botao:hover {
+  background: var(--fundo-suave);
+  border-color: var(--contorno-forte);
+}
+
+.botao:active {
+  background: var(--fundo-pressionado);
+}
+
+.botao.principal {
+  color: #fff;
+  border-color: var(--destaque);
+  background: var(--destaque);
+}
+
+.botao.principal:hover,
+.botao.principal:active {
+  border-color: var(--destaque-ativo);
+  background: var(--destaque-ativo);
+}
+
+.botao.pequeno {
+  min-height: 36px;
+  padding: 5px 10px;
+  font-size: 0.8125rem;
+}
+
+.botao.discreto {
+  border-color: transparent;
+  background: transparent;
+}
+
+.botao.discreto:hover {
+  background: var(--fundo-suave);
+  border-color: transparent;
+}
+
+.botao.so-icone {
+  position: relative;
+  width: 36px;
+  min-height: 36px;
+  padding: 0;
+  color: var(--link);
+  border-color: var(--linha);
+}
+
+.botao.so-icone .icone {
+  width: 20px;
+  height: 20px;
+}
+
+.botao.so-icone.perigo {
+  color: var(--erro);
+}
+
+.botao.so-icone.perigo:hover {
+  background: var(--alerta-fundo);
+  border-color: var(--alerta-contorno);
+}
+
+/* Dica presa à direita do elemento, para não sair da tabela na última coluna. */
+[data-dica] {
+  position: relative;
+}
+
+[data-dica]::after {
+  content: attr(data-dica);
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 6px);
+  z-index: 3;
+  width: max-content;
+  max-width: 320px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--marca);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: left;
+  white-space: normal;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+[data-dica]:is(:hover, :focus-visible)::after {
+  visibility: visible;
+}
+
+/* Repete :disabled para valer sobre as cores dos outros estilos. */
+.botao[data-indisponivel]:disabled,
+.botao[data-indisponivel]:disabled:hover {
+  color: var(--texto-indisponivel);
+  border-color: var(--contorno-indisponivel);
+  background: var(--fundo-indisponivel);
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+.faixa-de-aviso {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 0 0 16px;
+  padding: 12px 15px;
+  background: var(--fundo-suave);
+  border: 1px solid var(--linha);
+  border-radius: 9px;
+  font-size: 0.875rem;
+}

@@ -1,0 +1,300 @@
+.estrutura {
+  --largura-do-menu: clamp(178px, 15vw, 206px);
+  display: grid;
+  grid-template-columns: var(--largura-do-menu) minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+aside {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  min-width: 0;
+  overflow-y: auto;
+  padding: 17px 11px 12px;
+  background: var(--menu-fundo);
+  border-right: 1px solid var(--linha);
+}
+
+.marca {
+  display: flex;
+  justify-content: center;
+}
+
+.marca img {
+  width: min(128px, 100%);
+  height: auto;
+  display: block;
+  border-radius: 9px;
+}
+
+.marca .simbolo {
+  display: none;
+}
+
+nav {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.grupo-do-menu {
+  display: grid;
+  gap: 2px;
+}
+
+.grupo-do-menu:last-child {
+  margin-top: auto;
+}
+
+.titulo-do-grupo {
+  color: var(--texto-suave);
+  padding: 0 10px 4px;
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+
+nav button {
+  display: flex;
+  align-items: center;
+  min-height: 38px;
+  width: 100%;
+  gap: 8px;
+  padding: 6px 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  background: transparent;
+  color: var(--menu-texto);
+  text-align: left;
+}
+
+nav button .icone {
+  width: 19px;
+  height: 19px;
+}
+
+nav button:hover {
+  background: var(--menu-ao-passar);
+}
+
+nav button[aria-current='page'] {
+  background: var(--menu-atual);
+  border-color: var(--menu-atual-contorno);
+  color: var(--titulo);
+  font-weight: 650;
+}
+
+/* Situação do backup. */
+nav button small {
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+nav button.com-alerta small {
+  color: var(--atencao);
+  font-weight: 600;
+}
+
+.aviso-de-base {
+  margin-top: auto;
+  padding: 0 9px;
+  color: var(--texto-suave);
+  font-size: 0.75rem;
+}
+
+.aviso-de-base:empty {
+  display: none;
+}
+
+.botao.abrir-menu {
+  display: none;
+}
+
+/* Sobre a divisa entre o menu e a página, a meia altura. */
+.recolher-menu {
+  position: fixed;
+  top: 50%;
+  left: var(--largura-do-menu);
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--contorno);
+  border-radius: 50%;
+  background: var(--superficie);
+  color: var(--titulo);
+  translate: -50% -50%;
+}
+
+.recolher-menu .icone {
+  width: 15px;
+  height: 15px;
+  stroke-width: 2.2;
+}
+
+.recolher-menu:hover {
+  background: var(--fundo-suave);
+  border-color: var(--contorno-forte);
+}
+
+.recolher-menu::after,
+.dica-do-menu {
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--marca);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.recolher-menu::after {
+  content: attr(aria-label);
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 8px);
+  translate: 0 -50%;
+  visibility: hidden;
+}
+
+.recolher-menu:is(:hover, :focus-visible)::after {
+  visibility: visible;
+}
+
+.dica-do-menu {
+  position: fixed;
+  z-index: 4;
+  translate: 0 -50%;
+}
+
+main {
+  container-type: inline-size;
+  min-width: 0;
+  width: 100%;
+  max-width: 1470px;
+  margin-inline: auto;
+  padding: 25px clamp(16px, 2.5vw, 42px) 32px;
+}
+
+@media (min-width: 701px) {
+  .estrutura.menu-recolhido {
+    --largura-do-menu: 62px;
+  }
+
+  .menu-recolhido aside {
+    padding-inline: 9px;
+  }
+
+  .menu-recolhido .titulo-do-grupo,
+  .menu-recolhido nav button span,
+  .menu-recolhido .aviso-de-base {
+    display: none;
+  }
+
+  .menu-recolhido .marca {
+    flex: none;
+    align-self: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--marca);
+  }
+
+  .menu-recolhido .marca img {
+    display: none;
+  }
+
+  .menu-recolhido .marca .simbolo {
+    display: block;
+    width: 27px;
+    border-radius: 0;
+  }
+
+  .menu-recolhido nav {
+    gap: 9px;
+  }
+
+  .menu-recolhido .grupo-do-menu + .grupo-do-menu {
+    padding-top: 9px;
+    border-top: 1px solid var(--linha);
+  }
+
+  .menu-recolhido nav button {
+    justify-content: center;
+    padding: 6px;
+  }
+
+  /* O aviso do backup vira um ponto no canto do ícone. */
+  .menu-recolhido nav button.com-alerta {
+    position: relative;
+  }
+
+  .menu-recolhido nav button.com-alerta::after {
+    content: '';
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--atencao);
+    box-shadow: 0 0 0 2px var(--menu-fundo);
+  }
+}
+
+/* Em telas de notebook, o menu fica mais junto para caber sem rolar. */
+@media (min-width: 701px) and (max-height: 800px) {
+  aside {
+    gap: 11px;
+    padding-block: 13px 10px;
+  }
+
+  .marca img {
+    width: min(108px, 100%);
+  }
+
+  nav {
+    gap: 9px;
+  }
+
+  .titulo-do-grupo {
+    padding-bottom: 2px;
+  }
+
+  nav button {
+    min-height: 34px;
+    padding-block: 4px;
+  }
+}
+
+.cabecalho,
+.acoes,
+.quadro-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cabecalho {
+  align-items: center;
+  padding-bottom: 19px;
+}
+
+.data-de-hoje {
+  margin: 6px 0 0;
+  color: var(--texto-suave);
+  font-size: 0.875rem;
+}

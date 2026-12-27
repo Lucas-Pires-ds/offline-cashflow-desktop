@@ -1,0 +1,16 @@
+{
+  "name": "offline-cashflow-desktop",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test \"tests/interface/*.test.cjs\"",
+    "test:desktop": "node --test \"tests/desktop/*.test.cjs\"",
+    "capturas": "node scripts/gerar_capturas.cjs",
+    "format": "prettier --write \"src/frontend/**/*.{js,css}\" \"tests/**/*.{js,cjs}\" && .venv\\Scripts\\python.exe -m ruff format src scripts tests OfflineCashflow.spec",
+    "lint": "prettier --check \"src/frontend/**/*.{js,css}\" \"tests/**/*.{js,cjs}\" && .venv\\Scripts\\python.exe -m ruff check src scripts tests"
+  },
+  "devDependencies": {
+    "playwright": "1.64.1",
+    "prettier": "3.10.3"
+  }
+}

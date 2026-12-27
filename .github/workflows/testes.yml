@@ -1,0 +1,36 @@
+name: Testes
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Instalar dependências
+        run: |
+          python -m venv .venv
+          .\.venv\Scripts\python.exe -m pip install -r requirements.txt -r requirements-dev.txt
+          npm ci
+          npx playwright install chromium
+      - name: Conferir formatação e erros comuns
+        run: npm run lint
+      - name: Testar gravação, backup e PDF
+        run: .\.venv\Scripts\python.exe -m unittest discover -s tests
+      - name: Testar interface
+        run: |
+          .\.venv\Scripts\python.exe scripts\gerar_interface.py
+          npm test

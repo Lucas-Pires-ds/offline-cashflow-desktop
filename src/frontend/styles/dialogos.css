@@ -1,0 +1,120 @@
+.divisao-campos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+#outras-contas {
+  display: grid;
+  gap: 9px;
+}
+
+.outra-conta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) 34px;
+  gap: 9px;
+  align-items: end;
+}
+
+.outra-conta[hidden],
+#adicionar-outra-conta[hidden] {
+  display: none;
+}
+
+.outra-conta .remover-outra-conta {
+  width: 34px;
+  min-height: 41px;
+  border-color: transparent;
+}
+
+.outra-conta .botao.remover-outra-conta:not(:hover) {
+  color: var(--texto-suave);
+}
+
+.calculo {
+  padding: 9px 11px;
+  border-radius: 8px;
+  background: var(--fundo-suave);
+  color: var(--texto-de-nota);
+  font-size: 0.875rem;
+}
+
+.janela-acoes {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--linha);
+  background: var(--superficie);
+}
+
+.mensagem {
+  padding: 0 20px 10px;
+  font-size: 0.875rem;
+}
+
+.mensagem:empty {
+  display: none;
+}
+
+.aviso {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 2;
+  max-width: calc(100% - 36px);
+  padding: 10px 14px;
+  background: var(--marca);
+  color: #fff;
+  border-radius: 9px;
+}
+
+.aviso:empty {
+  display: none;
+}
+
+.faixa-de-desfazer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 0 12px;
+  padding: 4px 9px 4px 12px;
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+  background: var(--fundo-suave);
+  font-size: 0.8125rem;
+}
+
+.janela-de-confirmacao {
+  width: min(460px, calc(100% - 24px));
+}
+
+.janela-de-confirmacao .janela-topo {
+  padding-bottom: 18px;
+  border-bottom: 0;
+}
+
+.janela-de-confirmacao .texto-de-apoio {
+  margin-top: 8px;
+}
+
+.botao.principal.perigo {
+  background: var(--erro-fundo);
+  border-color: var(--erro-fundo);
+}
+
+.botao.principal.perigo:hover {
+  background: var(--erro-ativo);
+}
+
+.alerta {
+  padding: 9px 11px;
+  border-radius: 8px;
+  background: var(--alerta-fundo);
+  color: var(--atencao);
+  font-size: 0.875rem;
+}

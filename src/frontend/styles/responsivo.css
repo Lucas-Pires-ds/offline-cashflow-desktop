@@ -1,0 +1,284 @@
+/* Precisa ser o último arquivo, para valer sobre os outros. */
+
+@container (max-width: 900px) {
+  .indicadores {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .sinal-da-conta {
+    display: none;
+  }
+}
+
+@container (max-width: 680px) {
+  .area-do-caixa {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .grafico-rotulo {
+    display: none;
+  }
+}
+
+@container (max-width: 440px) {
+  .indicadores {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .atencao-lista li {
+    flex-wrap: wrap;
+  }
+
+  .atencao-texto {
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 700px) {
+  .estrutura {
+    display: block;
+  }
+
+  aside {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+    align-items: center;
+    position: static;
+    height: auto;
+    overflow: visible;
+    padding: 8px 12px;
+    border: 0;
+    border-bottom: 1px solid var(--linha);
+  }
+
+  .marca {
+    justify-content: flex-start;
+  }
+
+  .marca img {
+    width: 104px;
+  }
+
+  .botao.abrir-menu {
+    display: inline-flex;
+  }
+
+  .recolher-menu,
+  .dica-do-menu {
+    display: none;
+  }
+
+  aside nav {
+    display: none;
+    grid-column: 1/-1;
+    gap: 10px;
+    padding-block: 6px 5px;
+  }
+
+  aside .abrir-menu[aria-expanded='true'] ~ nav {
+    display: flex;
+  }
+
+  .aviso-de-base {
+    display: none;
+  }
+
+  main {
+    padding: 18px 13px 24px;
+  }
+
+  h1 {
+    font-size: 1.875rem;
+  }
+
+  .cabecalho {
+    padding-bottom: 14px;
+  }
+
+  .cabecalho .acoes {
+    justify-content: flex-start;
+    gap: 8px;
+  }
+
+  .cabecalho .acoes .botao {
+    padding-inline: 9px;
+    font-size: 0.8125rem;
+  }
+
+  .indicadores,
+  .area-do-caixa {
+    gap: 10px;
+  }
+
+  .indicador {
+    padding: 12px 13px;
+  }
+
+  .indicador-valor {
+    font-size: 1.375rem;
+  }
+
+  .quadro-topo {
+    padding: 12px;
+  }
+
+  .atencao-lista li,
+  .linhas-de-valor div {
+    padding-inline: 12px;
+  }
+
+  .botao.pequeno {
+    min-height: 44px;
+  }
+
+  .filtros {
+    width: 100%;
+  }
+
+  .campo-de-busca {
+    flex: 1 1 215px;
+    min-width: 0;
+  }
+
+  .campo-de-busca input {
+    min-width: 0;
+  }
+
+  .quadro-de-busca {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .quadro-de-busca > .quadro-topo {
+    grid-area: 2 / 1;
+    padding-top: 6px;
+  }
+
+  #resultados > .contagem {
+    padding: 12px 12px 0;
+  }
+
+  /* Cada linha da tabela vira um bloco, com o título ao lado do valor. */
+  .tabela-rolagem table,
+  .tabela-rolagem :is(tbody, tfoot) {
+    display: block;
+  }
+
+  .tabela-rolagem thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .tabela-rolagem :is(tbody, tfoot) tr {
+    display: block;
+    padding: 9px 12px;
+    border-top: 1px solid var(--linha);
+  }
+
+  .tabela-rolagem .nome-do-registro {
+    display: block;
+    max-width: none;
+    padding: 1px 0 3px;
+    border: 0;
+  }
+
+  .tabela-rolagem td {
+    display: flex;
+    justify-content: space-between;
+    gap: 7px;
+    padding: 3px 0;
+    border: 0;
+    white-space: normal;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+
+  /* Desfaz o width: 1% de tabelas.css, que aqui quebraria o texto letra por letra. */
+  .tabela-rolagem td.coluna-curta {
+    width: auto;
+  }
+
+  .tabela-rolagem td::before {
+    content: attr(data-titulo);
+    color: var(--texto-suave);
+    text-align: left;
+    font-size: 0.75rem;
+  }
+
+  .tabela-rolagem td[data-titulo='Ações'] {
+    display: block;
+    text-align: left;
+  }
+
+  .tabela-rolagem td[data-titulo='Ações'] {
+    position: static;
+  }
+
+  .tabela-rolagem .pendencias {
+    margin-inline: 0;
+    text-align: right;
+  }
+
+  .acoes-da-linha {
+    flex-wrap: wrap;
+  }
+
+  .botao.so-icone {
+    width: 44px;
+    min-height: 44px;
+  }
+
+  .tabela-rolagem td[data-titulo='Ações']::before,
+  .tabela-rolagem td[data-titulo='Ações']::after,
+  .tabela-rolagem td:empty {
+    display: none;
+  }
+
+  .tabela-rolagem td.celula-vazia {
+    text-align: center;
+  }
+}
+
+@media (max-width: 390px) {
+  .janela-campos {
+    grid-template-columns: 1fr;
+    padding-inline: 14px;
+  }
+
+  .divisao-campos {
+    grid-template-columns: 1fr;
+  }
+
+  .grafico {
+    column-gap: 7px;
+    padding-inline: 9px 14px;
+  }
+}
+
+@media (max-width: 360px) {
+  .grafico {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .grafico-escala {
+    display: none;
+  }
+
+  .grafico-datas {
+    grid-column: 1;
+  }
+
+  .tabela-rolagem td.coluna-numero {
+    display: grid;
+    gap: 1px;
+    text-align: left;
+  }
+
+  .tabela-rolagem td.coluna-numero::before {
+    display: block;
+  }
+}
